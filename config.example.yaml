@@ -13,11 +13,11 @@
 # Every field is explained in README.md, section "Editing the files by hand".
 
 categories:
-  - id: media               # unique, lowercase letters, numbers and hyphens
-    name: Media             # title shown on the page
-    order: 1                # 1 comes first
+  - id: media                               # unique, lowercase letters, numbers and hyphens
+    name: Media                             # title shown on the page
+    order: 1                                # 1 comes first
     apps:
-      - id: jellyfin        # unique across all categories
+      - id: jellyfin                        # unique across all categories
         name: Jellyfin
         description: Movies and shows
         href: http://192.168.1.10:8096      # opened by your browser
