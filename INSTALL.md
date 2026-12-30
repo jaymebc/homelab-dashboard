@@ -69,7 +69,7 @@ On other NAS systems with Portainer the steps are the same; only the folder path
 
 Use this path if you want to change the project or if the ready-made image is not available.
 
-1. Get the code (the repository must be accessible to you):
+1. Get the code:
 
 ```bash
 git clone https://github.com/jaymebc/homelab-dashboard.git
