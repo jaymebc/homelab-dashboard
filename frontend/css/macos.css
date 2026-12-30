@@ -1,0 +1,609 @@
+/* Tema Mac OS clássico (Platinum, Mac OS 8/9). Só vale com <html data-style="macos">. Sempre claro.
+   Reaproveita a barra (agora a barra de menus no topo), o menu da maçã e o diálogo de data/hora
+   (classes .taskbar-*, .w95-*). */
+
+html:root[data-style="macos"] {
+  --bg: #dddddd;
+  --surface: #ffffff;
+  --text: #000000;
+  --text-secondary: #444444;
+  --category-label: #000000;
+  --shadow: none;
+}
+
+html:root[data-style="macos"] body,
+html:root[data-style="macos"] body.has-background {
+  font-family: Charcoal, Chicago, Geneva, "Lucida Grande", Helvetica, Arial, sans-serif;
+  background:
+    repeating-conic-gradient(rgba(255, 255, 255, 0.07) 0 25%, transparent 0 50%) 0 0 / 4px 4px,
+    #6c8bb8 !important;
+  padding-top: calc(2rem + 22px);
+}
+
+html:root[data-style="macos"] .header-time,
+html:root[data-style="macos"] .header-date,
+html:root[data-style="macos"] .header-weather {
+  color: #000000;
+  text-shadow: none;
+}
+
+/* Barra de menus no topo: maçã (abre o menu), menus decorativos e relógio à direita */
+html:root[data-style="macos"] .taskbar {
+  display: flex;
+  align-items: stretch;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 22px;
+  z-index: 40;
+  background: linear-gradient(180deg, #ffffff 0%, #e6e6e6 100%);
+  border-bottom: 1px solid #000000;
+  font-family: Charcoal, Chicago, Geneva, "Lucida Grande", Helvetica, Arial, sans-serif;
+  font-size: 0.8rem;
+  color: #000000;
+}
+
+html:root[data-style="macos"] .taskbar::before {
+  content: var(--txt-mac-menu, "Arquivo   Editar   Exibir   Especial");
+  order: 1;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding-left: 18px;
+  white-space: pre;
+  font-weight: 700;
+}
+
+html:root[data-style="macos"] .taskbar-start {
+  order: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  border: none;
+  background: transparent;
+  color: #000000;
+  font-size: 0;
+  cursor: pointer;
+}
+
+html:root[data-style="macos"] .taskbar-start::before {
+  content: "\F8FF";
+  font-size: 1.15rem;
+  font-family: "Lucida Grande", Helvetica, Arial, sans-serif;
+}
+
+html:root[data-style="macos"] .taskbar-start.active {
+  background: #000000;
+  color: #ffffff;
+}
+
+html:root[data-style="macos"] .taskbar-tray {
+  order: 2;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  font-weight: 700;
+  cursor: default;
+}
+
+html:root[data-style="macos"] .taskbar-date {
+  display: none;
+}
+
+html:root[data-style="macos"] .settings-button {
+  display: none;
+}
+
+/* Menu da maçã */
+html:root[data-style="macos"] .w95-menu {
+  position: fixed;
+  top: 22px;
+  left: 0;
+  z-index: 45;
+  display: flex;
+  flex-direction: column;
+  min-width: 250px;
+  background: #ffffff;
+  border: 1px solid #000000;
+  border-top: none;
+  box-shadow: 2px 2px 0 #000000;
+  font-family: Charcoal, Chicago, Geneva, "Lucida Grande", Helvetica, Arial, sans-serif;
+  color: #000000;
+}
+
+html:root[data-style="macos"] .w95-menu-banner {
+  display: none;
+}
+
+html:root[data-style="macos"] .w95-menu-list {
+  display: flex;
+  flex-direction: column;
+  padding: 2px 0;
+}
+
+html:root[data-style="macos"] .w95-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 16px 5px 10px;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 0.85rem;
+  color: #000000;
+  text-align: left;
+  cursor: pointer;
+}
+
+html:root[data-style="macos"] .w95-menu-item:hover,
+html:root[data-style="macos"] .w95-menu-item:focus-visible {
+  background: #000000;
+  color: #ffffff;
+  outline: none;
+}
+
+html:root[data-style="macos"] .w95-menu-glyph {
+  width: 18px;
+  text-align: center;
+}
+
+html:root[data-style="macos"] .w95-menu-sep {
+  margin: 3px 0;
+  border-top: 1px solid #000000;
+}
+
+/* Barra de título Platinum: caixa de fechar, listras e título no centro */
+html:root[data-style="macos"] .category {
+  padding: 0 0 6px;
+  background: #ffffff;
+  border: 1px solid #000000;
+  box-shadow: 2px 2px 0 #000000;
+}
+
+html:root[data-style="macos"] .category-label,
+html:root[data-style="macos"] .modal h3 {
+  display: flex;
+  align-items: center;
+  margin: 0 0 6px;
+  padding: 3px 0;
+  border-radius: 0;
+  background: #dddddd;
+  border-bottom: 1px solid #000000;
+  color: #000000;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-shadow: none;
+  text-transform: none;
+}
+
+html:root[data-style="macos"] .category-label::before,
+html:root[data-style="macos"] .category-label::after,
+html:root[data-style="macos"] .modal h3::before,
+html:root[data-style="macos"] .modal h3::after,
+html:root[data-style="macos"] .w95-titlebar::before,
+html:root[data-style="macos"] .w95-titlebar::after {
+  content: "";
+  flex: 1;
+  height: 13px;
+  margin: 0 8px;
+  background:
+    repeating-linear-gradient(180deg, #000000 0 1px, transparent 1px 3px);
+}
+
+html:root[data-style="macos"] .category-label::before,
+html:root[data-style="macos"] .modal h3::before {
+  margin-left: 30px;
+}
+
+html:root[data-style="macos"] .category-label::after,
+html:root[data-style="macos"] .modal h3::after {
+  margin-right: 30px;
+}
+
+html:root[data-style="macos"] .category-label,
+html:root[data-style="macos"] .modal h3 {
+  position: relative;
+}
+
+/* caixas de fechar (esquerda) e de minimizar (direita) */
+html:root[data-style="macos"] .win-btn {
+  top: 50%;
+  transform: translateY(-50%);
+  width: 13px;
+  height: 13px;
+  background: #ffffff;
+  border: 1px solid #000000;
+  color: #000000;
+  font: 700 0.6rem/1 Charcoal, Chicago, Geneva, "Lucida Grande", Helvetica, Arial, sans-serif;
+}
+
+html:root[data-style="macos"] .win-close {
+  left: 8px;
+}
+
+html:root[data-style="macos"] .win-min {
+  right: 8px;
+}
+
+html:root[data-style="macos"] .win-min::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border: 1px solid #000000;
+}
+
+html:root[data-style="macos"] .win-btn:active {
+  background: #000000;
+}
+
+html:root[data-style="macos"] .modal h3 {
+  background:
+    linear-gradient(#ffffff, #ffffff) 9px 50% / 11px 11px no-repeat,
+    linear-gradient(#000000, #000000) 8px 50% / 13px 13px no-repeat,
+    #dddddd;
+}
+
+html:root[data-style="macos"] .grid-stack {
+  margin: 0 4px;
+}
+
+/* Cabeçalho: janelinha Platinum */
+html:root[data-style="macos"] .header {
+  max-width: 340px;
+  margin: 0 auto 1.75rem;
+  padding: 0 0.8rem 0.8rem;
+  background: #ffffff;
+  border: 1px solid #000000;
+  box-shadow: 2px 2px 0 #000000;
+}
+
+html:root[data-style="macos"] .header::before {
+  content: "Dashboard";
+  display: block;
+  margin: 0 -0.8rem 0.7rem;
+  padding: 3px 0;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+  border-bottom: 1px solid #000000;
+  background:
+    linear-gradient(#dddddd, #dddddd) center / 96px 100% no-repeat,
+    repeating-linear-gradient(180deg, #000000 0 1px, #dddddd 1px 3px);
+}
+
+/* Ícones soltos; ao apontar, o nome vira texto branco sobre preto */
+html:root[data-style="macos"] .tile {
+  border-radius: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  color: #000000;
+  transition: none;
+}
+
+html:root[data-style="macos"] .tile-name {
+  padding: 0 3px;
+  font-weight: 400;
+  font-size: calc(0.64rem * var(--font-scale, 1));
+  overflow-wrap: anywhere;
+}
+
+html:root[data-style="macos"] .tile:hover .tile-name {
+  background: #000000;
+  color: #ffffff;
+}
+
+html:root[data-style="macos"] .grid-stack-item.ui-draggable-dragging .tile,
+html:root[data-style="macos"] .grid-stack-item.grid-stack-item-moving .tile {
+  transform: none;
+}
+
+html:root[data-style="macos"] .status-dot {
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #000000;
+}
+
+html:root[data-style="macos"] .status-dot.up {
+  background: #33cc33;
+}
+
+html:root[data-style="macos"] .status-dot.down {
+  background: #ff3333;
+}
+
+html:root[data-style="macos"] .edit-pencil {
+  border-radius: 3px;
+  background: #ffffff;
+  border: 1px solid #000000;
+}
+
+/* Botões Platinum: cantos arredondados, degradê cinza e contorno preto */
+html:root[data-style="macos"] .done-button,
+html:root[data-style="macos"] .modal-actions button,
+html:root[data-style="macos"] .settings-add-app,
+html:root[data-style="macos"] .settings-city-row button,
+html:root[data-style="macos"] .category-add-row button,
+html:root[data-style="macos"] .category-row button,
+html:root[data-style="macos"] .stepper-controls button,
+html:root[data-style="macos"] .icon-picker-trigger,
+html:root[data-style="macos"] .w95-footer button {
+  border-radius: 6px;
+  border: 1px solid #000000;
+  background: linear-gradient(180deg, #ffffff 0%, #ececec 50%, #c8c8c8 100%);
+  color: #000000;
+  box-shadow: inset 1px 1px #ffffff, 1px 1px 0 rgba(0, 0, 0, 0.3);
+}
+
+html:root[data-style="macos"] .modal-actions button:active,
+html:root[data-style="macos"] .w95-footer button:active {
+  background: linear-gradient(180deg, #a8a8a8, #cfcfcf);
+}
+
+html:root[data-style="macos"] .modal-actions button.primary {
+  font-weight: 700;
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 3px #000000;
+}
+
+html:root[data-style="macos"] .modal-actions button.danger,
+html:root[data-style="macos"] .confirm-modal .modal-actions button.danger {
+  background: linear-gradient(180deg, #ffffff 0%, #ececec 50%, #c8c8c8 100%);
+  color: #000000;
+}
+
+html:root[data-style="macos"] .search-input,
+html:root[data-style="macos"] .modal input,
+html:root[data-style="macos"] .modal select,
+html:root[data-style="macos"] .settings-row select,
+html:root[data-style="macos"] .settings-city-row input {
+  border-radius: 0;
+  border: 1px solid #000000;
+  box-shadow: inset 1px 1px 0 #888888;
+  background: #ffffff;
+  color: #000000;
+}
+
+html:root[data-style="macos"] .search-results,
+html:root[data-style="macos"] .size-menu {
+  border-radius: 0;
+  background: #ffffff;
+  border: 1px solid #000000;
+  box-shadow: 2px 2px 0 #000000;
+}
+
+html:root[data-style="macos"] .search-item,
+html:root[data-style="macos"] .size-menu button {
+  border-radius: 0;
+}
+
+html:root[data-style="macos"] .search-item:hover,
+html:root[data-style="macos"] .size-menu button:hover {
+  background: #000000;
+  color: #ffffff;
+}
+
+/* Diálogos */
+html:root[data-style="macos"] .modal-overlay {
+  background: rgba(0, 0, 0, 0.25);
+}
+
+html:root[data-style="macos"] .modal {
+  border-radius: 0;
+  background: #dddddd;
+  color: #000000;
+  padding: 0 1rem 1rem;
+  border: 1px solid #000000;
+  box-shadow: 3px 3px 0 #000000;
+}
+
+html:root[data-style="macos"] .modal h3 {
+  margin: 0 -1rem 1rem;
+}
+
+html:root[data-style="macos"] .modal label,
+html:root[data-style="macos"] .settings-section-label {
+  color: #000000;
+}
+
+html:root[data-style="macos"] .settings-section-label {
+  text-transform: none;
+  font-size: 0.85rem;
+}
+
+html:root[data-style="macos"] .settings-row input[type="range"] {
+  accent-color: #444444;
+}
+
+/* Painel de data e hora */
+html:root[data-style="macos"] .w95-dialog {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 60;
+  width: 400px;
+  max-width: 94vw;
+  background: #dddddd;
+  border: 1px solid #000000;
+  box-shadow: 3px 3px 0 #000000;
+  font-family: Charcoal, Chicago, Geneva, "Lucida Grande", Helvetica, Arial, sans-serif;
+  font-size: 0.8rem;
+  color: #000000;
+}
+
+html:root[data-style="macos"] .w95-titlebar {
+  display: flex;
+  align-items: center;
+  padding: 3px 0;
+  border-bottom: 1px solid #000000;
+  background: #dddddd;
+  font-weight: 700;
+}
+
+html:root[data-style="macos"] .w95-titlebar > span {
+  order: 2;
+}
+
+html:root[data-style="macos"] .w95-titlebar::before {
+  order: 1;
+  margin-left: 4px;
+}
+
+html:root[data-style="macos"] .w95-titlebar::after {
+  order: 3;
+  margin-right: 12px;
+}
+
+html:root[data-style="macos"] .w95-close {
+  order: 0;
+  width: 13px;
+  height: 13px;
+  margin-left: 8px;
+  padding: 0;
+  border: 1px solid #000000;
+  background: #ffffff;
+  font-size: 0;
+  cursor: pointer;
+}
+
+html:root[data-style="macos"] .w95-body {
+  padding: 8px 10px 10px;
+}
+
+html:root[data-style="macos"] .w95-tab {
+  display: none;
+}
+
+html:root[data-style="macos"] .w95-panel {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 8px;
+  padding: 10px;
+  background: #ffffff;
+  border: 1px solid #000000;
+}
+
+html:root[data-style="macos"] .w95-group {
+  margin: 0;
+  min-width: 0;
+  padding: 6px 8px 8px;
+  border: 1px solid #000000;
+}
+
+html:root[data-style="macos"] .w95-group legend {
+  padding: 0 4px;
+  background: #ffffff;
+}
+
+html:root[data-style="macos"] .w95-date-controls {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+
+html:root[data-style="macos"] .w95-date-controls select {
+  flex: 1;
+  min-width: 0;
+}
+
+html:root[data-style="macos"] .w95-date-controls input {
+  width: 62px;
+}
+
+html:root[data-style="macos"] .w95-dialog select,
+html:root[data-style="macos"] .w95-dialog input {
+  font-family: inherit;
+  font-size: 0.8rem;
+  padding: 2px 4px;
+  border-radius: 0;
+  border: 1px solid #000000;
+  background: #ffffff;
+  color: #000000;
+}
+
+html:root[data-style="macos"] .w95-calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  background: #ffffff;
+  border: 1px solid #000000;
+  padding: 2px;
+}
+
+html:root[data-style="macos"] .w95-cal-head {
+  text-align: center;
+  font-weight: 700;
+  padding: 2px 0;
+  border-bottom: 1px solid #000000;
+  margin-bottom: 2px;
+}
+
+html:root[data-style="macos"] .w95-cal-day {
+  height: 22px;
+  padding: 0;
+  border: 1px solid transparent;
+  background: transparent;
+  font-family: inherit;
+  font-size: 0.8rem;
+  color: #000000;
+  cursor: default;
+}
+
+html:root[data-style="macos"] .w95-cal-day.today {
+  border-color: #000000;
+}
+
+html:root[data-style="macos"] .w95-cal-day.selected {
+  background: #000000;
+  color: #ffffff;
+}
+
+html:root[data-style="macos"] .w95-clock {
+  display: block;
+  width: 100%;
+  max-width: 120px;
+  margin: 4px auto 8px;
+  background: #ffffff;
+  border: 1px solid #000000;
+  border-radius: 50%;
+}
+
+html:root[data-style="macos"] .w95-digital {
+  text-align: center;
+  padding: 2px 4px;
+  background: #ffffff;
+  border: 1px solid #000000;
+}
+
+html:root[data-style="macos"] .w95-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+html:root[data-style="macos"] .w95-footer button {
+  min-width: 74px;
+  padding: 4px 8px;
+  font-family: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+html:root[data-style="macos"] .w95-footer button:disabled {
+  color: #888888;
+  cursor: default;
+}
+
+html:root[data-style="macos"] .closed-icon {
+  color: #000000;
+}
+
+html:root[data-style="macos"] .closed-name {
+  background: #ffffff;
+  border: 1px solid #000000;
+}
+
+html:root[data-style="macos"] .closed-icon:hover .closed-name {
+  background: #000000;
+  color: #ffffff;
+}

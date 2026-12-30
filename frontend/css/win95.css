@@ -1,0 +1,628 @@
+/* Tema Windows 95. Só vale com <html data-style="win95">; o estilo moderno não é tocado.
+   Sempre claro: aqui o tema escuro não existe. "html:root[...]" tem especificidade maior que as
+   regras de tema do style.css, então vence mesmo com o sistema em modo escuro. */
+
+html:root[data-style="win95"] {
+  color-scheme: light;
+  --bg: #c0c0c0;
+  --surface: #c0c0c0;
+  --text: #000000;
+  --text-secondary: #404040;
+  --category-label: #ffffff;
+  --shadow: none;
+}
+
+html:root[data-style="win95"] body,
+html:root[data-style="win95"] body.has-background {
+  font-family: Tahoma, "MS Sans Serif", Arial, sans-serif;
+  background: #008080 !important;
+  background-image: none !important;
+}
+
+/* Cabeçalho: texto sobre o "desktop" verde-azulado */
+html:root[data-style="win95"] .header-time,
+html:root[data-style="win95"] .header-date,
+html:root[data-style="win95"] .header-weather {
+  color: #ffffff;
+  text-shadow: 1px 1px 0 #000000;
+}
+
+html:root[data-style="win95"] .header-time {
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+/* Campos "afundados" e painéis/botões "em relevo" */
+html:root[data-style="win95"] .search-input,
+html:root[data-style="win95"] .modal input,
+html:root[data-style="win95"] .modal select,
+html:root[data-style="win95"] .settings-row select,
+html:root[data-style="win95"] .settings-city-row input {
+  border-radius: 0;
+  border: 2px solid;
+  border-color: #808080 #ffffff #ffffff #808080;
+  box-shadow: inset 1px 1px #404040;
+  background: #ffffff;
+  color: #000000;
+}
+
+html:root[data-style="win95"] .search-results,
+html:root[data-style="win95"] .size-menu {
+  border-radius: 0;
+  background: #c0c0c0;
+  border: 2px solid;
+  border-color: #ffffff #404040 #404040 #ffffff;
+  box-shadow: inset -1px -1px #808080, inset 1px 1px #dfdfdf;
+}
+
+html:root[data-style="win95"] .search-item,
+html:root[data-style="win95"] .size-menu button {
+  border-radius: 0;
+}
+
+html:root[data-style="win95"] .search-item:hover,
+html:root[data-style="win95"] .size-menu button:hover {
+  background: #000080;
+  color: #ffffff;
+}
+
+/* Cada categoria vira uma janela, com a barra de título azul */
+html:root[data-style="win95"] .category {
+  background: #c0c0c0;
+  border: 2px solid;
+  border-color: #dfdfdf #404040 #404040 #dfdfdf;
+  box-shadow: inset 1px 1px #ffffff, inset -1px -1px #808080;
+  padding: 3px 3px 6px;
+}
+
+html:root[data-style="win95"] .category-label {
+  display: block;
+  margin: 0 0 6px;
+  padding: 3px 6px;
+  border-radius: 0;
+  background: linear-gradient(90deg, #000080, #1084d0);
+  color: #ffffff;
+  font-weight: 700;
+  text-shadow: none;
+}
+
+html:root[data-style="win95"] .grid-stack {
+  margin: 0 3px;
+}
+
+/* Cards viram botões em relevo; ao clicar, afundam */
+html:root[data-style="win95"] .tile {
+  border-radius: 0;
+  background: #c0c0c0;
+  border: 2px solid;
+  border-color: #ffffff #404040 #404040 #ffffff;
+  box-shadow: inset -1px -1px #808080, inset 1px 1px #dfdfdf;
+  color: #000000;
+  transition: none;
+}
+
+html:root[data-style="win95"] .tile:active {
+  border-color: #404040 #ffffff #ffffff #404040;
+  box-shadow: inset 1px 1px #808080, inset -1px -1px #dfdfdf;
+}
+
+html:root[data-style="win95"] .tile {
+  padding: 0.25rem 0.1rem;
+}
+
+html:root[data-style="win95"] .tile-name {
+  font-weight: 400;
+  font-size: calc(0.62rem * var(--font-scale, 1));
+  overflow-wrap: anywhere;
+}
+
+html:root[data-style="win95"] .grid-stack-item.ui-draggable-dragging .tile,
+html:root[data-style="win95"] .grid-stack-item.grid-stack-item-moving .tile {
+  transform: none;
+}
+
+html:root[data-style="win95"] .status-dot {
+  border-radius: 0;
+  box-shadow: 0 0 0 1px #404040;
+}
+
+html:root[data-style="win95"] .status-dot.up {
+  background: #00c000;
+}
+
+html:root[data-style="win95"] .status-dot.down {
+  background: #ff0000;
+}
+
+html:root[data-style="win95"] .edit-pencil {
+  border-radius: 0;
+  background: #c0c0c0;
+  border: 1px solid #404040;
+}
+
+/* Botões flutuantes */
+html:root[data-style="win95"] .settings-button,
+html:root[data-style="win95"] .done-button {
+  border-radius: 0;
+  background: #c0c0c0;
+  color: #000000;
+  border: 2px solid;
+  border-color: #ffffff #404040 #404040 #ffffff;
+  box-shadow: inset -1px -1px #808080;
+}
+
+/* Janelas de diálogo (formulários, ajustes, confirmação) */
+html:root[data-style="win95"] .modal-overlay {
+  background: rgba(0, 0, 0, 0.35);
+}
+
+html:root[data-style="win95"] .modal {
+  border-radius: 0;
+  background: #c0c0c0;
+  color: #000000;
+  padding: 0 1rem 1rem;
+  border: 2px solid;
+  border-color: #dfdfdf #404040 #404040 #dfdfdf;
+  box-shadow: inset 1px 1px #ffffff, inset -1px -1px #808080;
+}
+
+html:root[data-style="win95"] .modal h3 {
+  margin: 0 -1rem 1rem;
+  padding: 4px 8px;
+  background: linear-gradient(90deg, #000080, #1084d0);
+  color: #ffffff;
+  font-size: 0.9rem;
+}
+
+html:root[data-style="win95"] .modal label,
+html:root[data-style="win95"] .settings-section-label {
+  color: #000000;
+}
+
+html:root[data-style="win95"] .settings-section-label {
+  text-transform: none;
+  font-size: 0.85rem;
+}
+
+html:root[data-style="win95"] .settings-row input[type="range"] {
+  accent-color: #000080;
+}
+
+/* Todos os botões das janelas: relevo cinza, sem cantos arredondados */
+html:root[data-style="win95"] .modal-actions button,
+html:root[data-style="win95"] .settings-add-app,
+html:root[data-style="win95"] .settings-city-row button,
+html:root[data-style="win95"] .category-add-row button,
+html:root[data-style="win95"] .category-row button,
+html:root[data-style="win95"] .stepper-controls button,
+html:root[data-style="win95"] .icon-picker-trigger {
+  border-radius: 0;
+  background: #c0c0c0;
+  color: #000000;
+  border: 2px solid;
+  border-color: #ffffff #404040 #404040 #ffffff;
+  box-shadow: inset -1px -1px #808080;
+}
+
+html:root[data-style="win95"] .modal-actions button.primary {
+  font-weight: 700;
+}
+
+html:root[data-style="win95"] .modal-actions button.danger,
+html:root[data-style="win95"] .confirm-modal .modal-actions button.danger {
+  background: #c0c0c0;
+  color: #800000;
+}
+
+/* Barra de tarefas no rodapé: Iniciar à esquerda, relógio e data à direita */
+html:root[data-style="win95"] body {
+  padding-bottom: calc(2rem + 40px);
+}
+
+html:root[data-style="win95"] .header-time,
+html:root[data-style="win95"] .header-date,
+html:root[data-style="win95"] .settings-button {
+  display: none;
+}
+
+html:root[data-style="win95"] .taskbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 36px;
+  padding: 3px 4px;
+  z-index: 40;
+  background: #c0c0c0;
+  border-top: 2px solid #ffffff;
+  box-shadow: inset 0 1px #dfdfdf;
+  color: #000000;
+  font-family: Tahoma, "MS Sans Serif", Arial, sans-serif;
+}
+
+html:root[data-style="win95"] .taskbar-start {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 100%;
+  padding: 0 10px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #000000;
+  background: #c0c0c0;
+  border: 2px solid;
+  border-color: #ffffff #404040 #404040 #ffffff;
+  box-shadow: inset -1px -1px #808080;
+  cursor: pointer;
+}
+
+html:root[data-style="win95"] .taskbar-start:active {
+  border-color: #404040 #ffffff #ffffff #404040;
+  box-shadow: inset 1px 1px #808080;
+}
+
+html:root[data-style="win95"] .taskbar-start::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  background:
+    linear-gradient(#e00000 0 0) top left / 7px 7px no-repeat,
+    linear-gradient(#00a000 0 0) top right / 7px 7px no-repeat,
+    linear-gradient(#0000e0 0 0) bottom left / 7px 7px no-repeat,
+    linear-gradient(#e8d800 0 0) bottom right / 7px 7px no-repeat;
+}
+
+html:root[data-style="win95"] .taskbar-tray {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 100%;
+  padding: 0 10px;
+  font-size: 0.8rem;
+  border: 1px solid;
+  border-color: #808080 #ffffff #ffffff #808080;
+}
+
+html:root[data-style="win95"] .taskbar-time {
+  font-weight: 700;
+}
+
+/* Menu Iniciar */
+html:root[data-style="win95"] .taskbar-start.active {
+  border-color: #404040 #ffffff #ffffff #404040;
+  box-shadow: inset 1px 1px #808080;
+}
+
+html:root[data-style="win95"] .w95-menu {
+  position: fixed;
+  left: 2px;
+  bottom: 38px;
+  z-index: 45;
+  display: flex;
+  background: #c0c0c0;
+  border: 2px solid;
+  border-color: #dfdfdf #404040 #404040 #dfdfdf;
+  box-shadow: inset 1px 1px #ffffff, inset -1px -1px #808080;
+  font-family: Tahoma, "MS Sans Serif", Arial, sans-serif;
+  color: #000000;
+}
+
+html:root[data-style="win95"] .w95-menu-banner {
+  width: 26px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 6px 0;
+  background: linear-gradient(0deg, #000080, #1084d0);
+  color: #ffffff;
+}
+
+html:root[data-style="win95"] .w95-menu-banner span {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+html:root[data-style="win95"] .w95-menu-banner b {
+  font-weight: 400;
+  margin-left: 0.15em;
+}
+
+html:root[data-style="win95"] .w95-menu-list {
+  display: flex;
+  flex-direction: column;
+  min-width: 210px;
+  padding: 2px;
+}
+
+html:root[data-style="win95"] .w95-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 14px 9px 8px;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 0.9rem;
+  color: #000000;
+  text-align: left;
+  cursor: pointer;
+}
+
+html:root[data-style="win95"] .w95-menu-item:hover,
+html:root[data-style="win95"] .w95-menu-item:focus-visible {
+  background: #000080;
+  color: #ffffff;
+  outline: none;
+}
+
+html:root[data-style="win95"] .w95-menu-glyph {
+  width: 22px;
+  text-align: center;
+  font-size: 1.1rem;
+}
+
+html:root[data-style="win95"] .w95-menu-sep {
+  margin: 3px 2px;
+  border-top: 1px solid #808080;
+  border-bottom: 1px solid #ffffff;
+}
+
+html:root[data-style="win95"] .taskbar-tray {
+  cursor: default;
+}
+
+/* Propriedades de Data/Hora */
+html:root[data-style="win95"] .w95-dialog {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 60;
+  width: 400px;
+  max-width: 94vw;
+  background: #c0c0c0;
+  border: 2px solid;
+  border-color: #dfdfdf #404040 #404040 #dfdfdf;
+  box-shadow: inset 1px 1px #ffffff, inset -1px -1px #808080, 4px 4px 0 rgba(0, 0, 0, 0.35);
+  padding: 3px;
+  font-family: Tahoma, "MS Sans Serif", Arial, sans-serif;
+  font-size: 0.8rem;
+  color: #000000;
+}
+
+html:root[data-style="win95"] .w95-titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3px 4px 3px 6px;
+  background: linear-gradient(90deg, #000080, #1084d0);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+html:root[data-style="win95"] .w95-close {
+  width: 18px;
+  height: 16px;
+  padding: 0;
+  line-height: 12px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #000000;
+  background: #c0c0c0;
+  border: 2px solid;
+  border-color: #ffffff #404040 #404040 #ffffff;
+  box-shadow: inset -1px -1px #808080;
+  cursor: pointer;
+}
+
+html:root[data-style="win95"] .w95-body {
+  padding: 8px 4px 4px;
+}
+
+html:root[data-style="win95"] .w95-tab {
+  display: inline-block;
+  padding: 3px 12px;
+  margin-bottom: -2px;
+  position: relative;
+  background: #c0c0c0;
+  border: 2px solid;
+  border-color: #ffffff #404040 transparent #ffffff;
+}
+
+html:root[data-style="win95"] .w95-panel {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 8px;
+  padding: 10px;
+  border: 2px solid;
+  border-color: #ffffff #404040 #404040 #ffffff;
+  box-shadow: inset -1px -1px #808080, inset 1px 1px #dfdfdf;
+}
+
+html:root[data-style="win95"] .w95-group {
+  margin: 0;
+  min-width: 0;
+  padding: 6px 8px 8px;
+  border: 1px solid #808080;
+  box-shadow: 1px 1px 0 #ffffff, inset 1px 1px 0 #ffffff;
+}
+
+html:root[data-style="win95"] .w95-group legend {
+  padding: 0 4px;
+}
+
+html:root[data-style="win95"] .w95-date-controls {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+
+html:root[data-style="win95"] .w95-date-controls select {
+  flex: 1;
+  min-width: 0;
+}
+
+html:root[data-style="win95"] .w95-date-controls input {
+  width: 62px;
+}
+
+html:root[data-style="win95"] .w95-dialog select,
+html:root[data-style="win95"] .w95-dialog input {
+  font-family: inherit;
+  font-size: 0.8rem;
+  padding: 2px 4px;
+  border-radius: 0;
+  border: 2px solid;
+  border-color: #808080 #ffffff #ffffff #808080;
+  box-shadow: inset 1px 1px #404040;
+  background: #ffffff;
+  color: #000000;
+}
+
+html:root[data-style="win95"] .w95-calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  background: #ffffff;
+  border: 2px solid;
+  border-color: #808080 #ffffff #ffffff #808080;
+  box-shadow: inset 1px 1px #404040;
+  padding: 2px;
+}
+
+html:root[data-style="win95"] .w95-cal-head {
+  text-align: center;
+  font-weight: 700;
+  padding: 2px 0;
+  border-bottom: 1px solid #000000;
+  margin-bottom: 2px;
+}
+
+html:root[data-style="win95"] .w95-cal-day {
+  height: 22px;
+  padding: 0;
+  border: 1px solid transparent;
+  background: transparent;
+  font-family: inherit;
+  font-size: 0.8rem;
+  color: #000000;
+  cursor: default;
+}
+
+html:root[data-style="win95"] .w95-cal-day.today {
+  border: 1px dotted #000000;
+}
+
+html:root[data-style="win95"] .w95-cal-day.selected {
+  background: #000080;
+  color: #ffffff;
+}
+
+html:root[data-style="win95"] .w95-clock {
+  display: block;
+  width: 100%;
+  max-width: 120px;
+  margin: 4px auto 8px;
+  background: #ffffff;
+  border: 2px solid;
+  border-color: #808080 #ffffff #ffffff #808080;
+  border-radius: 50%;
+  box-shadow: inset 1px 1px #404040;
+}
+
+html:root[data-style="win95"] .w95-digital {
+  text-align: center;
+  padding: 2px 4px;
+  background: #ffffff;
+  border: 2px solid;
+  border-color: #808080 #ffffff #ffffff #808080;
+  box-shadow: inset 1px 1px #404040;
+}
+
+html:root[data-style="win95"] .w95-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+html:root[data-style="win95"] .w95-footer button {
+  min-width: 74px;
+  padding: 4px 8px;
+  font-family: inherit;
+  font-size: 0.8rem;
+  color: #000000;
+  background: #c0c0c0;
+  border: 2px solid;
+  border-color: #ffffff #404040 #404040 #ffffff;
+  box-shadow: inset -1px -1px #808080;
+  cursor: pointer;
+}
+
+html:root[data-style="win95"] .w95-footer button:disabled {
+  color: #808080;
+  text-shadow: 1px 1px #ffffff;
+  cursor: default;
+}
+
+/* Botões da janela (minimizar e fechar) */
+html:root[data-style="win95"] .category-label {
+  position: relative;
+  padding-right: 52px;
+}
+
+html:root[data-style="win95"] .win-btn {
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 16px;
+  background: #c0c0c0;
+  color: #000000;
+  border: 2px solid;
+  border-color: #ffffff #404040 #404040 #ffffff;
+  box-shadow: inset -1px -1px #808080;
+  font: 700 12px/1 Tahoma, "MS Sans Serif", Arial, sans-serif;
+}
+
+html:root[data-style="win95"] .win-btn:active {
+  border-color: #404040 #ffffff #ffffff #404040;
+  box-shadow: inset 1px 1px #808080;
+}
+
+html:root[data-style="win95"] .win-min {
+  right: 25px;
+}
+
+html:root[data-style="win95"] .win-close {
+  right: 4px;
+}
+
+html:root[data-style="win95"] .win-min::before {
+  content: "";
+  width: 8px;
+  height: 2px;
+  margin-top: 5px;
+  background: #000000;
+}
+
+html:root[data-style="win95"] .win-close::before {
+  content: "×";
+  font-size: 15px;
+  margin-top: -2px;
+}
+
+html:root[data-style="win95"] .closed-icon {
+  color: #ffffff;
+  text-shadow: 1px 1px 0 #000000;
+}
+
+html:root[data-style="win95"] .closed-icon:hover .closed-name {
+  background: #000080;
+  text-shadow: none;
+}

@@ -1,0 +1,967 @@
+:root {
+  --bg: #f2f2f7;
+  --surface: #ffffff;
+  --text: #1c1c1e;
+  --text-secondary: #6e6e73;
+  --category-label: #8a8a8e;
+  --shadow: 0 8px 20px -6px rgba(20, 20, 40, 0.18);
+}
+
+/* Automático: segue o sistema, a menos que a pessoa escolha manualmente (abaixo) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1a1a1d;
+    --surface: #29292c;
+    --text: #f2f2f7;
+    --text-secondary: #98989d;
+    --category-label: #8a8a8e;
+    --shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.55);
+  }
+}
+
+/* Escolha manual (botão sol/lua) — vence o tema do sistema nos dois sentidos */
+:root[data-theme="dark"] {
+  --bg: #1a1a1d;
+  --surface: #29292c;
+  --text: #f2f2f7;
+  --text-secondary: #98989d;
+  --category-label: #8a8a8e;
+  --shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.55);
+}
+
+:root[data-theme="light"] {
+  --bg: #f2f2f7;
+  --surface: #ffffff;
+  --text: #1c1c1e;
+  --text-secondary: #6e6e73;
+  --category-label: #8a8a8e;
+  --shadow: 0 8px 20px -6px rgba(20, 20, 40, 0.18);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-family, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif);
+  margin: 0;
+  padding: 2rem clamp(1rem, 4vw, 3rem);
+  background: var(--bg);
+  color: var(--text);
+}
+
+#app {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Cabeçalho com data/hora, estilo tela de início do iOS */
+.header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+  padding-top: 0.5rem;
+}
+
+.header-time {
+  font-size: calc(3rem * var(--font-scale, 1));
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.header-date {
+  font-size: calc(1rem * var(--font-scale, 1));
+  font-weight: 400;
+  color: var(--text-secondary);
+  margin-top: 0.35rem;
+}
+
+.header-weather {
+  font-size: calc(0.9rem * var(--font-scale, 1));
+  color: var(--text-secondary);
+  margin-top: 0.3rem;
+}
+
+/* Nos temas retrô o agrupador "não existe", pra não mexer no layout deles. */
+.header-clock {
+  display: contents;
+}
+
+/* Tema moderno com foto: fundo ajustável atrás do relógio (Ajustes > Opacidade > Cabeçalho)
+   e texto branco — cinza sobre foto cinza fica ilegível. */
+html:root:not([data-style]) body.has-background .header-clock {
+  display: inline-block;
+  padding: 0.7rem 1.4rem;
+  border-radius: 20px;
+  background: var(--header-chip-bg, transparent);
+}
+
+html:root:not([data-style]) body.has-background .header-time,
+html:root:not([data-style]) body.has-background .header-date,
+html:root:not([data-style]) body.has-background .header-weather {
+  color: #fff;
+}
+
+/* Mesmo motivo nas categorias: no modo claro o fundo era quase branco sob texto branco. */
+html:root:not([data-style]) body.has-background .category-label {
+  background: var(--category-chip-photo-bg, transparent);
+}
+
+body.has-background .header-weather {
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+}
+
+.settings-city-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.settings-city-row input {
+  flex: 1;
+  font-family: inherit;
+  font-size: 0.9rem;
+  padding: 0.5rem 0.6rem;
+  border-radius: 10px;
+  border: 1px solid rgba(128, 128, 128, 0.3);
+  background: var(--bg);
+  color: var(--text);
+}
+
+.settings-city-row button {
+  font-family: inherit;
+  font-size: 0.85rem;
+  padding: 0.5rem 0.8rem;
+  border-radius: 10px;
+  border: none;
+  background: #0a84ff;
+  color: #fff;
+  cursor: pointer;
+}
+
+.settings-city-status {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  margin-top: 0.3rem;
+}
+
+/* Busca estilo Spotlight, embaixo do relógio */
+.search-wrap {
+  position: relative;
+  max-width: 320px;
+  margin: 1.25rem auto 0;
+}
+
+.search-input {
+  width: 100%;
+  font-family: inherit;
+  font-size: 0.9rem;
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  border: none;
+  background: var(--tile-bg, var(--surface));
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+
+.search-input::placeholder {
+  color: var(--text-secondary);
+}
+
+.search-results {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  right: 0;
+  background: var(--surface);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  padding: 0.4rem;
+  z-index: 15;
+  max-height: 320px;
+  overflow-y: auto;
+  text-align: left;
+}
+
+.search-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 0.6rem;
+  border-radius: 10px;
+  text-decoration: none;
+  color: var(--text);
+  font-size: 0.85rem;
+}
+
+.search-item:hover {
+  background: var(--bg);
+}
+
+.search-item img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.search-item-noicon {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+.search-item-web {
+  color: var(--text-secondary);
+  border-top: 1px solid rgba(128, 128, 128, 0.15);
+  margin-top: 0.2rem;
+  padding-top: 0.7rem;
+}
+
+/* Categorias em colunas (masonry), como o homepage — não uma faixa full-width por categoria.
+   As colunas em si (quantas, e qual categoria vai em qual) são montadas via JS (ver getColumnCount
+   em app.js), que distribui pela coluna mais "curta" — mais previsível que o column-count do CSS,
+   que desalinhava o início das colunas quando as categorias tinham tamanhos muito diferentes. */
+.categories {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.75rem;
+}
+
+.categories-column {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.category {
+  min-width: 0;
+}
+
+.category-label {
+  display: inline-block;
+  font-size: calc(0.85rem * var(--font-scale, 1));
+  font-weight: 500;
+  color: var(--category-label);
+  background: var(--category-chip-bg, transparent);
+  margin: 0 0 0.6rem 0.15rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 8px;
+  text-transform: none; /* nada de caixa alta */
+}
+
+.grid-stack {
+  background: transparent;
+}
+
+/* Card do app */
+.tile {
+  height: 100%;
+  width: 100%;
+  border-radius: 16px;
+  background: var(--tile-bg, var(--surface));
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  padding: 0.5rem;
+  text-decoration: none;
+  color: var(--text);
+  cursor: grab;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.tile:active {
+  cursor: grabbing;
+}
+
+.tile-icon {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.tile-icon img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+/* Ícones sem cor própria (preto ou branco puro) — o JS decide QUANDO aplicar essa
+   classe (ver needsInvert() no app.js, baseado no iconTone calculado no backend);
+   aqui é só o efeito em si, sempre que a classe estiver presente. */
+.icon-invert {
+  filter: invert(1);
+}
+
+.tile-name {
+  font-size: calc(0.68rem * var(--font-scale, 1));
+  font-weight: 500;
+  line-height: 1.25;
+  text-align: center;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  max-width: 100%;
+  flex-shrink: 0;
+}
+
+/* Animação "spring" ao soltar o card, estilo reorganização de ícones do iOS */
+.grid-stack-item.ui-draggable-dragging .tile,
+.grid-stack-item.grid-stack-item-moving .tile {
+  transform: scale(1.06);
+}
+
+/* Modo de edição (toque longo, touch) — cards "tremem" como no iOS */
+@keyframes wiggle {
+  0% { transform: rotate(-1deg); }
+  50% { transform: rotate(1deg); }
+  100% { transform: rotate(-1deg); }
+}
+
+.editing .tile {
+  animation: wiggle 0.22s infinite ease-in-out;
+  cursor: pointer;
+}
+
+/* pequena defasagem por posição pra não tremerem todos em sincronia */
+.editing .grid-stack-item:nth-child(odd) .tile {
+  animation-delay: -0.11s;
+}
+
+/* Canto inferior direito: sempre visíveis — tema (claro/escuro) e ajustes */
+.theme-toggle,
+.settings-button {
+  position: fixed;
+  bottom: 1.5rem;
+  z-index: 20;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+}
+
+.theme-toggle {
+  right: 5.25rem;
+  background: var(--surface);
+}
+
+.settings-button {
+  right: 1.5rem;
+  background: #0a84ff;
+  color: #fff;
+}
+
+/* Quando tem foto de fundo: fundo real fica visível atrás dos cards (que continuam sólidos,
+   sem blur — só o "vazio" da página mostra a foto), e o texto do cabeçalho ganha uma sombra
+   pra continuar legível em cima de qualquer imagem. */
+body.has-background {
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+/* O astronauta fica na parte de cima da foto original — centralizar "no meio"
+   cortava a cabeça dele. Ajuste pra manter ele visível e centralizado na tela. */
+body[data-bg="apollo11"] {
+  background-position: center 20%;
+}
+
+body.has-background .header-time,
+body.has-background .header-date {
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+}
+
+/* Com foto de fundo o texto do rótulo vira branco (o chip atrás dele já é ajustável
+   em Ajustes > Opacidade > Categorias) — sem isso, texto cinza sobre foto some fácil. */
+body.has-background .category-label {
+  color: #fff;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+}
+
+.background-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+}
+
+.background-picker-item {
+  border: 2px solid transparent;
+  border-radius: 12px;
+  padding: 0;
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--bg);
+  aspect-ratio: 1;
+}
+
+.background-picker-item.selected {
+  border-color: #0a84ff;
+}
+
+.background-picker-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.background-picker-item.none-option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+}
+
+.done-button {
+  position: fixed;
+  top: 1rem;
+  right: 1.25rem;
+  z-index: 20;
+  background: #0a84ff;
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 0.5rem 1.1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-family: inherit;
+  box-shadow: var(--shadow);
+}
+
+.size-menu {
+  position: absolute;
+  z-index: 30;
+  background: var(--surface);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  padding: 0.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 120px;
+}
+
+.size-menu button {
+  font-family: inherit;
+  font-size: 0.85rem;
+  text-align: left;
+  background: transparent;
+  border: none;
+  color: var(--text);
+  padding: 0.5rem 0.6rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.size-menu button:hover {
+  background: var(--bg);
+}
+
+/* Lápis de edição (desktop, aparece no hover) */
+.edit-pencil {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: none;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 0.7rem;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.tile {
+  position: relative;
+}
+
+.status-dot {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--tile-bg, var(--surface));
+}
+
+.status-dot.up {
+  background: #30d158;
+}
+
+.status-dot.down {
+  background: #ff453a;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tile:hover .edit-pencil {
+    opacity: 1;
+  }
+}
+
+/* Painel de ajustes */
+.settings-modal {
+  max-width: 380px;
+}
+
+.settings-add-app {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.65rem;
+  border-radius: 12px;
+  border: none;
+  background: #0a84ff;
+  color: #fff;
+  cursor: pointer;
+  margin-bottom: 1.25rem;
+}
+
+.settings-section-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin: 1.1rem 0 0.6rem;
+}
+
+.settings-section-label:first-of-type {
+  margin-top: 0;
+}
+
+.settings-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 0.8rem;
+}
+
+.settings-row-label {
+  font-size: 0.85rem;
+  color: var(--text);
+}
+
+.settings-row input[type="range"] {
+  width: 100%;
+  accent-color: #0a84ff;
+}
+
+.settings-row select {
+  font-family: inherit;
+  font-size: 0.9rem;
+  padding: 0.5rem 0.6rem;
+  border-radius: 10px;
+  border: 1px solid rgba(128, 128, 128, 0.3);
+  background: var(--bg);
+  color: var(--text);
+}
+
+.settings-stepper {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.stepper-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.stepper-controls button {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.stepper-controls span {
+  min-width: 1.2rem;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+/* Modal (formulário de app / seletor de ícone) */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  padding: 1rem;
+}
+
+.modal {
+  background: var(--surface);
+  border-radius: 20px;
+  padding: 1.5rem;
+  width: 100%;
+  max-width: 420px;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow);
+}
+
+.modal h3 {
+  margin: 0 0 1rem;
+}
+
+.modal form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.modal label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.modal input,
+.modal select {
+  font-family: inherit;
+  font-size: 0.95rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 10px;
+  border: 1px solid rgba(128, 128, 128, 0.3);
+  background: var(--bg);
+  color: var(--text);
+}
+
+.form-error {
+  margin: 0.2rem 0 0;
+  font-size: 0.85rem;
+  color: #ff453a;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  margin-top: 0.4rem;
+}
+
+.modal-actions button {
+  font-family: inherit;
+  font-size: 0.9rem;
+  padding: 0.55rem 1.1rem;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.modal-actions button.primary {
+  background: #0a84ff;
+  color: #fff;
+  font-weight: 600;
+}
+
+.modal-actions button.danger {
+  background: transparent;
+  color: #ff453a;
+}
+
+.confirm-modal {
+  max-width: 320px;
+}
+
+.confirm-modal p {
+  margin: 0 0 1rem;
+  font-size: 0.95rem;
+}
+
+.confirm-modal .modal-actions button.danger {
+  background: #ff453a;
+  color: #fff;
+  font-weight: 600;
+}
+
+.icon-picker-trigger {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: inherit;
+  font-size: 0.9rem;
+  padding: 0.5rem 0.7rem;
+  border-radius: 10px;
+  border: 1px solid rgba(128, 128, 128, 0.3);
+  background: var(--bg);
+  color: var(--text);
+  cursor: pointer;
+  width: fit-content;
+}
+
+.icon-picker-trigger img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.icon-picker-modal {
+  max-width: 480px;
+}
+
+.icon-picker-modal > input {
+  width: 100%;
+  font-family: inherit;
+  font-size: 0.95rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 10px;
+  border: 1px solid rgba(128, 128, 128, 0.3);
+  background: var(--bg);
+  color: var(--text);
+  margin-bottom: 1rem;
+}
+
+.icon-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
+  gap: 0.5rem;
+  max-height: 50vh;
+  overflow-y: auto;
+}
+
+.icon-picker-item {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  border: none;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.icon-picker-item img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.icon-picker-hint {
+  grid-column: 1 / -1;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+
+.category-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.category-row {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.category-row-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.9rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.category-row input.category-row-name {
+  padding: 0.3rem 0.5rem;
+}
+
+.category-row-count {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  min-width: 1.4rem;
+  text-align: right;
+}
+
+.category-row button,
+.category-add-row button {
+  font-family: inherit;
+  font-size: 0.85rem;
+  border: none;
+  border-radius: 8px;
+  padding: 0.3rem 0.55rem;
+  background: var(--bg);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.category-row button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.category-add-row {
+  display: flex;
+  gap: 0.4rem;
+  margin-top: 0.6rem;
+}
+
+.category-add-row input {
+  flex: 1;
+  min-width: 0;
+}
+
+
+/* Barra de tarefas: só existe no tema Windows 95 (ver win95.css) */
+.taskbar {
+  display: none;
+}
+
+/* Qualquer tema que não seja o moderno é sempre claro: some o botão sol/lua e as opções
+   (fundo, opacidade, fonte) que só fazem sentido no moderno. */
+html:root[data-style] {
+  color-scheme: light;
+}
+
+html:root[data-style] .theme-toggle,
+html:root[data-style] .modern-only {
+  display: none;
+}
+
+.theme-select {
+  width: 100%;
+  margin-bottom: 1.1rem;
+}
+
+/* ---- Janelas dos temas clássicos: botões, arrastar, minimizar e ícones das janelas fechadas ---- */
+.win-btn,
+.closed-shelf,
+.window-only,
+.geocities-only {
+  display: none;
+}
+
+html:root[data-style] .win-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  padding: 0;
+  cursor: pointer;
+}
+
+html:root[data-style] .window-only {
+  display: flex;
+}
+
+html:root[data-style="geocities"] .geocities-only {
+  display: flex;
+}
+
+html:root:not([data-style="geocities"]) .geocities-only {
+  display: none;
+}
+
+html:root[data-style] .category-label {
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: none;
+}
+
+html:root[data-style] .category.collapsed .category-label {
+  margin-bottom: 0;
+}
+
+html:root[data-style] .category.collapsed {
+  padding-bottom: 0;
+}
+
+.category.drag-source {
+  opacity: 0.35;
+}
+
+.drag-ghost {
+  position: fixed;
+  z-index: 100;
+  margin: 0;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.drop-indicator {
+  position: fixed;
+  z-index: 101;
+  display: none;
+  height: 4px;
+  background: #ff0000;
+  pointer-events: none;
+}
+
+html:root[data-style] .closed-shelf {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  margin-top: 1.75rem;
+}
+
+.closed-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: 92px;
+  padding: 4px;
+  background: transparent;
+  border: 1px solid transparent;
+  font-family: inherit;
+  font-size: calc(0.7rem * var(--font-scale, 1));
+  color: inherit;
+  text-align: center;
+  cursor: pointer;
+}
+
+.closed-glyph::before {
+  content: "📁";
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.closed-name {
+  padding: 0 3px;
+  overflow-wrap: anywhere;
+}
+
+.icon-picker-modal .icon-upload {
+  margin-bottom: 1rem;
+}

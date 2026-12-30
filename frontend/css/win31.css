@@ -1,0 +1,298 @@
+/* Tema Windows 3.11 (Gerenciador de Programas). Só vale com <html data-style="win31">.
+   Sempre claro. "html:root[...]" tem especificidade maior que as regras de tema do style.css. */
+
+html:root[data-style="win31"] {
+  --bg: #c0c0c0;
+  --surface: #ffffff;
+  --text: #000000;
+  --text-secondary: #404040;
+  --category-label: #ffffff;
+  --shadow: none;
+}
+
+html:root[data-style="win31"] body,
+html:root[data-style="win31"] body.has-background {
+  font-family: "MS Sans Serif", Arial, Helvetica, sans-serif;
+  background: #808080 !important;
+  background-image: none !important;
+}
+
+/* O dashboard inteiro é a janela "Gerenciador de Programas" */
+html:root[data-style="win31"] #app {
+  background: #c0c0c0;
+  border: 1px solid #000000;
+  box-shadow: 0 0 0 3px #c0c0c0, 0 0 0 4px #000000, 6px 6px 0 4px rgba(0, 0, 0, 0.35);
+  padding: 0 1rem 1.25rem;
+}
+
+html:root[data-style="win31"] #app::before {
+  content: var(--txt-program-manager, "Gerenciador de Programas");
+  display: block;
+  margin: 0 -1rem 1.25rem;
+  padding: 3px 0;
+  background: #000080;
+  color: #ffffff;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+/* Relógio, clima e busca numa janelinha, como o acessório "Relógio" */
+html:root[data-style="win31"] .header {
+  max-width: 340px;
+  margin: 0 auto 1.75rem;
+  padding: 0 0.75rem 0.8rem;
+  background: #c0c0c0;
+  border: 1px solid #000000;
+  box-shadow: 0 0 0 3px #c0c0c0, 0 0 0 4px #000000;
+}
+
+html:root[data-style="win31"] .header::before {
+  content: var(--txt-clock, "Relógio");
+  display: block;
+  margin: 0 -0.75rem 0.7rem;
+  padding: 2px 0;
+  background: #000080;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+html:root[data-style="win31"] .header-time {
+  display: inline-block;
+  padding: 0 0.7rem;
+  background: #ffffff;
+  border: 1px solid #000000;
+  color: #000000;
+  font-family: "Courier New", Courier, monospace;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+html:root[data-style="win31"] .header-date,
+html:root[data-style="win31"] .header-weather {
+  color: #000000;
+  text-shadow: none;
+}
+
+html:root[data-style="win31"] .search-input {
+  border-radius: 0;
+  border: 1px solid #000000;
+  box-shadow: inset 1px 1px #808080;
+  background: #ffffff;
+  color: #000000;
+}
+
+html:root[data-style="win31"] .search-results,
+html:root[data-style="win31"] .size-menu {
+  border-radius: 0;
+  background: #ffffff;
+  border: 1px solid #000000;
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.5);
+}
+
+html:root[data-style="win31"] .search-item,
+html:root[data-style="win31"] .size-menu button {
+  border-radius: 0;
+}
+
+html:root[data-style="win31"] .search-item:hover,
+html:root[data-style="win31"] .size-menu button:hover {
+  background: #000080;
+  color: #ffffff;
+}
+
+/* Cada categoria é uma janela de grupo: barra de título lisa, caixa de controle e botões */
+html:root[data-style="win31"] .category {
+  margin: 5px;
+  padding: 0 0 4px;
+  background: #ffffff;
+  border: 1px solid #000000;
+  box-shadow: 0 0 0 4px #c0c0c0, 0 0 0 5px #000000;
+}
+
+html:root[data-style="win31"] .category-label {
+  display: block;
+  position: relative;
+  margin: 0 0 6px;
+  padding: 2px 26px;
+  border-radius: 0;
+  background: #000080;
+  color: #ffffff;
+  text-align: center;
+  font-weight: 700;
+  text-shadow: none;
+}
+
+html:root[data-style="win31"] .win-btn {
+  top: 1px;
+  bottom: 1px;
+  background: #c0c0c0;
+  color: #000000;
+  border: 1px solid #000000;
+  box-shadow: inset 1px 1px #ffffff, inset -1px -1px #808080;
+  font: 700 0.6rem/1 "MS Sans Serif", Arial, sans-serif;
+}
+
+html:root[data-style="win31"] .win-close {
+  left: 2px;
+  width: 20px;
+}
+
+html:root[data-style="win31"] .win-close::before {
+  content: "—";
+}
+
+html:root[data-style="win31"] .win-min {
+  right: 2px;
+  width: 22px;
+}
+
+html:root[data-style="win31"] .win-min::before {
+  content: "▼";
+}
+
+html:root[data-style="win31"] .category.collapsed .win-min::before {
+  content: "▲";
+}
+
+html:root[data-style="win31"] .grid-stack {
+  margin: 0 4px;
+}
+
+/* Apps são ícones soltos; o nome ganha fundo azul-marinho ao apontar, como a seleção do 3.x */
+html:root[data-style="win31"] .tile {
+  border-radius: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  color: #000000;
+  transition: none;
+}
+
+html:root[data-style="win31"] .tile-name {
+  padding: 0 3px;
+  font-weight: 400;
+  font-size: calc(0.64rem * var(--font-scale, 1));
+  overflow-wrap: anywhere;
+}
+
+html:root[data-style="win31"] .tile:hover .tile-name,
+html:root[data-style="win31"] .tile:focus-visible .tile-name {
+  background: #000080;
+  color: #ffffff;
+}
+
+html:root[data-style="win31"] .grid-stack-item.ui-draggable-dragging .tile,
+html:root[data-style="win31"] .grid-stack-item.grid-stack-item-moving .tile {
+  transform: none;
+}
+
+html:root[data-style="win31"] .status-dot {
+  border-radius: 0;
+  box-shadow: 0 0 0 1px #000000;
+}
+
+html:root[data-style="win31"] .status-dot.up {
+  background: #00c000;
+}
+
+html:root[data-style="win31"] .status-dot.down {
+  background: #ff0000;
+}
+
+html:root[data-style="win31"] .edit-pencil {
+  border-radius: 0;
+  background: #c0c0c0;
+  border: 1px solid #000000;
+}
+
+/* Botões e campos: cinza com contorno preto fino, sem cantos arredondados */
+html:root[data-style="win31"] .settings-button,
+html:root[data-style="win31"] .done-button,
+html:root[data-style="win31"] .modal-actions button,
+html:root[data-style="win31"] .settings-add-app,
+html:root[data-style="win31"] .settings-city-row button,
+html:root[data-style="win31"] .category-add-row button,
+html:root[data-style="win31"] .category-row button,
+html:root[data-style="win31"] .stepper-controls button,
+html:root[data-style="win31"] .icon-picker-trigger {
+  border-radius: 0;
+  background: #c0c0c0;
+  color: #000000;
+  border: 1px solid #000000;
+  box-shadow: inset 1px 1px #ffffff, inset -1px -1px #808080;
+}
+
+html:root[data-style="win31"] .settings-button,
+html:root[data-style="win31"] .done-button {
+  box-shadow: inset 1px 1px #ffffff, inset -1px -1px #808080, 3px 3px 0 rgba(0, 0, 0, 0.35);
+}
+
+html:root[data-style="win31"] .modal-actions button.primary {
+  font-weight: 700;
+  border-width: 2px;
+}
+
+html:root[data-style="win31"] .modal-actions button.danger,
+html:root[data-style="win31"] .confirm-modal .modal-actions button.danger {
+  background: #c0c0c0;
+  color: #800000;
+}
+
+html:root[data-style="win31"] .modal input,
+html:root[data-style="win31"] .modal select,
+html:root[data-style="win31"] .settings-row select,
+html:root[data-style="win31"] .settings-city-row input {
+  border-radius: 0;
+  border: 1px solid #000000;
+  box-shadow: inset 1px 1px #808080;
+  background: #ffffff;
+  color: #000000;
+}
+
+/* Caixas de diálogo */
+html:root[data-style="win31"] .modal-overlay {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+html:root[data-style="win31"] .modal {
+  border-radius: 0;
+  background: #c0c0c0;
+  color: #000000;
+  padding: 0 1rem 1rem;
+  border: 1px solid #000000;
+  box-shadow: 0 0 0 3px #c0c0c0, 0 0 0 4px #000000, 6px 6px 0 4px rgba(0, 0, 0, 0.35);
+}
+
+html:root[data-style="win31"] .modal h3 {
+  margin: 0 -1rem 1rem;
+  padding: 3px 0;
+  background: #000080;
+  color: #ffffff;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+html:root[data-style="win31"] .modal label,
+html:root[data-style="win31"] .settings-section-label {
+  color: #000000;
+}
+
+html:root[data-style="win31"] .settings-section-label {
+  text-transform: none;
+  font-size: 0.85rem;
+}
+
+html:root[data-style="win31"] .settings-row input[type="range"] {
+  accent-color: #000080;
+}
+
+html:root[data-style="win31"] .closed-icon {
+  color: #000000;
+}
+
+html:root[data-style="win31"] .closed-icon:hover .closed-name {
+  background: #000080;
+  color: #ffffff;
+}

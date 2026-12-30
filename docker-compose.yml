@@ -1,0 +1,11 @@
+services:
+  dashboard:
+    image: ghcr.io/jaymebc/homelab-dashboard:latest
+    container_name: dashboard
+    ports:
+      - 3000:3000 # troque o número da esquerda se a porta 3000 já estiver em uso
+    volumes:
+      - ./data:/app/data # seus apps, layout e ícones enviados
+    environment:
+      TZ: America/Sao_Paulo # fuso usado nos registros do container
+    restart: unless-stopped

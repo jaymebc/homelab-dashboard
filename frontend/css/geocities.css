@@ -1,0 +1,634 @@
+/* Tema "site anos 90" (estilo GeoCities). Só vale com <html data-style="geocities">.
+   Sempre claro. As cores vêm de variáveis (--g-*), então cada paleta (data-palette) só troca valores.
+   "html:root[...]" tem especificidade maior que as regras de tema do style.css. */
+
+html:root[data-style="geocities"] {
+  /* paleta padrão: Neon */
+  --g-a: #ff00ff;
+  --g-b: #00ffff;
+  --g-panel: #ffff99;
+  --g-edge: #ffff00;
+  --g-clock: #00f0ff;
+  --g-date: #ffff00;
+  --g-weather: #ffffff;
+  --g-accent: #ff00ff;
+  --g-link: #0000ee;
+  --g-tile: #ffffff;
+  --g-hl: #ffff00;
+  --g-shadow: #000000;
+  --g-btn: #ffcc00;
+  --g-btn-edge: #ff9900;
+  --g-btn-ink: #000000;
+  --g-ok: #00ff00;
+  --g-ok-edge: #33cc33;
+  --g-danger: #ff3333;
+  --g-new: #ff0000;
+  --g-modal: #ffffcc;
+  --g-modal-ink: #000000;
+  --g-h3-bg: #00ffff;
+  --g-h3-ink: #ff0000;
+  --g-h3-edge: #ff00ff;
+  --g-c1: #ffccff;
+  --g-c2: #ffcc99;
+  --g-c3: #99ff99;
+  --g-c4: #99ffff;
+  --g-c5: #ffffcc;
+  --g-cb1: #00ffff;
+  --g-cb2: #ff00ff;
+  --g-cb3: #00ff00;
+  --g-cb4: #ff00ff;
+  --g-cb5: #ffff00;
+  --g-cs1: #ff00ff;
+  --g-cs2: #00ffff;
+  --g-cs3: #ff00ff;
+  --g-cs4: #00ffff;
+  --g-cs5: #ff00ff;
+  --g-l1: #ff0000;
+  --g-l2: #0000ff;
+  --g-l3: #cc0000;
+  --g-l4: #000080;
+  --g-l5: #000000;
+
+  --bg: var(--g-panel);
+  --surface: #ffffff;
+  --text: #000000;
+  --text-secondary: #660066;
+  --category-label: #ff0000;
+  --shadow: none;
+}
+
+html:root[data-style="geocities"][data-palette="pastel"] {
+  --g-a: #f5a3d9;
+  --g-b: #a3e4f5;
+  --g-panel: #fff5d6;
+  --g-edge: #fbe7a1;
+  --g-clock: #5a4fcf;
+  --g-date: #7a3b69;
+  --g-weather: #4a2f48;
+  --g-accent: #c2185b;
+  --g-link: #4a56c9;
+  --g-tile: #fffdfa;
+  --g-hl: #ffe9a8;
+  --g-shadow: #8d7b94;
+  --g-btn: #ffd9a0;
+  --g-btn-edge: #e8b36b;
+  --g-ok: #b8e6b8;
+  --g-ok-edge: #86c586;
+  --g-danger: #e06b6b;
+  --g-new: #e56b6f;
+  --g-modal: #fff9e8;
+  --g-modal-ink: #333333;
+  --g-h3-bg: #a3e4f5;
+  --g-h3-ink: #c2185b;
+  --g-h3-edge: #f5a3d9;
+  --g-c1: #fde2f3;
+  --g-c2: #fde8d0;
+  --g-c3: #e0f5e0;
+  --g-c4: #dff3fb;
+  --g-c5: #fff8dc;
+  --g-cb1: #a3e4f5;
+  --g-cb2: #f5a3d9;
+  --g-cb3: #b8e6b8;
+  --g-cb4: #f5a3d9;
+  --g-cb5: #fbe7a1;
+  --g-cs1: #f5a3d9;
+  --g-cs2: #a3e4f5;
+  --g-cs3: #f5a3d9;
+  --g-cs4: #a3e4f5;
+  --g-cs5: #f5a3d9;
+  --g-l1: #c2185b;
+  --g-l2: #3949ab;
+  --g-l3: #b71c1c;
+  --g-l4: #1a237e;
+  --g-l5: #4e342e;
+}
+
+html:root[data-style="geocities"][data-palette="azul"] {
+  --g-a: #0000cc;
+  --g-b: #ffcc00;
+  --g-panel: #fffbe0;
+  --g-edge: #ffcc00;
+  --g-clock: #ffcc00;
+  --g-date: #ffffff;
+  --g-weather: #ffffff;
+  --g-accent: #0000cc;
+  --g-link: #0000cc;
+  --g-hl: #ffee88;
+  --g-btn: #ffcc00;
+  --g-btn-edge: #cc9900;
+  --g-ok: #66cc66;
+  --g-ok-edge: #339933;
+  --g-new: #cc0000;
+  --g-modal: #fff6c8;
+  --g-modal-ink: #000033;
+  --g-h3-bg: #ffcc00;
+  --g-h3-ink: #0000cc;
+  --g-h3-edge: #0000cc;
+  --g-c1: #dde4ff;
+  --g-c2: #fff3c4;
+  --g-c3: #e8ecff;
+  --g-c4: #fff8dc;
+  --g-c5: #d6dcff;
+  --g-cb1: #ffcc00;
+  --g-cb2: #0000cc;
+  --g-cb3: #ffcc00;
+  --g-cb4: #0000cc;
+  --g-cb5: #ffcc00;
+  --g-cs1: #0000cc;
+  --g-cs2: #ffcc00;
+  --g-cs3: #0000cc;
+  --g-cs4: #ffcc00;
+  --g-cs5: #0000cc;
+  --g-l1: #0000cc;
+  --g-l2: #7a5c00;
+  --g-l3: #000080;
+  --g-l4: #8a6d00;
+  --g-l5: #000033;
+}
+
+html:root[data-style="geocities"][data-palette="rosa"] {
+  --g-a: #ff1493;
+  --g-b: #ffffff;
+  --g-panel: #ffe6f2;
+  --g-edge: #ff69b4;
+  --g-clock: #ffffff;
+  --g-date: #ffe14d;
+  --g-weather: #ffffff;
+  --g-accent: #c2006b;
+  --g-link: #8a0a8a;
+  --g-hl: #ffd1e8;
+  --g-btn: #ff69b4;
+  --g-btn-edge: #c71585;
+  --g-ok: #9be37a;
+  --g-ok-edge: #5fb43a;
+  --g-new: #8a2be2;
+  --g-modal: #fff0f7;
+  --g-modal-ink: #2b0020;
+  --g-h3-bg: #ff69b4;
+  --g-h3-ink: #ffffff;
+  --g-h3-edge: #8a2be2;
+  --g-c1: #ffd1e8;
+  --g-c2: #ffe0f0;
+  --g-c3: #ffc2e0;
+  --g-c4: #ffdcee;
+  --g-c5: #fff0f7;
+  --g-cb1: #ff1493;
+  --g-cb2: #8a2be2;
+  --g-cb3: #ff69b4;
+  --g-cb4: #8a2be2;
+  --g-cb5: #ff1493;
+  --g-cs1: #8a2be2;
+  --g-cs2: #ff1493;
+  --g-cs3: #8a2be2;
+  --g-cs4: #ff69b4;
+  --g-cs5: #8a2be2;
+  --g-l1: #c2006b;
+  --g-l2: #5b1aa8;
+  --g-l3: #c2006b;
+  --g-l4: #5b1aa8;
+  --g-l5: #2b0020;
+}
+
+html:root[data-style="geocities"][data-palette="noite"] {
+  --g-a: #0b2a0b;
+  --g-b: #000000;
+  --g-panel: #0d0d0d;
+  --g-edge: #00ff41;
+  --g-clock: #00ff41;
+  --g-date: #ffb000;
+  --g-weather: #b8ffb8;
+  --g-accent: #ffb000;
+  --g-link: #4dd2ff;
+  --g-tile: #dfeadf;
+  --g-hl: #b8f0b8;
+  --g-shadow: #000000;
+  --g-btn: #1a3d1a;
+  --g-btn-edge: #00ff41;
+  --g-btn-ink: #00ff41;
+  --g-ok: #00aa2c;
+  --g-ok-edge: #00ff41;
+  --g-danger: #aa0022;
+  --g-new: #ff0033;
+  --g-modal: #0d140d;
+  --g-modal-ink: #00ff41;
+  --g-h3-bg: #0b2a0b;
+  --g-h3-ink: #00ff41;
+  --g-h3-edge: #00ff41;
+  --g-c1: #0f1f0f;
+  --g-c2: #1a1a0a;
+  --g-c3: #0a1a1f;
+  --g-c4: #1a0f1f;
+  --g-c5: #141414;
+  --g-cb1: #00ff41;
+  --g-cb2: #ffb000;
+  --g-cb3: #00ff41;
+  --g-cb4: #ffb000;
+  --g-cb5: #00ff41;
+  --g-cs1: #ffb000;
+  --g-cs2: #00ff41;
+  --g-cs3: #ffb000;
+  --g-cs4: #00ff41;
+  --g-cs5: #ffb000;
+  --g-l1: #00ff41;
+  --g-l2: #ffb000;
+  --g-l3: #00ff41;
+  --g-l4: #ffb000;
+  --g-l5: #ffffff;
+}
+
+html:root[data-style="geocities"] body,
+html:root[data-style="geocities"] body.has-background {
+  font-family: "Comic Sans MS", "Comic Sans", "Comic Neue", "Chalkboard SE", cursive, sans-serif;
+  background: repeating-conic-gradient(var(--g-a) 0 25%, var(--g-b) 0 50%) 0 0 / 44px 44px !important;
+}
+
+/* A página em si: um "painel" com bordas coloridas, como no PNG de referência */
+html:root[data-style="geocities"] #app {
+  background: var(--g-panel);
+  border: 8px solid var(--g-edge);
+  box-shadow: 0 0 0 6px var(--g-a), 0 0 0 12px var(--g-b), 6px 6px 0 12px #000000;
+  padding: 0 1.5rem 2rem;
+}
+
+html:root[data-style="geocities"] #app::after {
+  content: "★ Best viewed in 800x600 with Netscape 4.0 ★\A [Email me!] [Sign Guestbook] [Random Link] [Home]\A © 1997 HomeLabWorks™ | No rights reserved";
+  display: block;
+  margin-top: 2.5rem;
+  text-align: center;
+  white-space: pre-line;
+  color: var(--g-accent);
+  font-weight: 700;
+  font-size: 0.8rem;
+  line-height: 1.9;
+}
+
+/* Cabeçalho: faixa colorida com relógio gigante */
+html:root[data-style="geocities"] .header {
+  margin: 0 -1.5rem 1.75rem;
+  padding: 1.1rem 1rem 1.2rem;
+  background: var(--g-a);
+  border-bottom: 6px solid var(--g-b);
+}
+
+html:root[data-style="geocities"] .header-time {
+  color: var(--g-clock);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-shadow: 3px 3px 0 #000000;
+}
+
+html:root[data-style="geocities"] .header-time::before {
+  content: "🎉 ";
+}
+
+html:root[data-style="geocities"] .header-time::after {
+  content: " 🎉";
+}
+
+html:root[data-style="geocities"] .header-date {
+  color: var(--g-date);
+  font-weight: 700;
+  text-shadow: 1px 1px 0 #000000;
+}
+
+html:root[data-style="geocities"] .header-date::before {
+  content: "★ ";
+}
+
+html:root[data-style="geocities"] .header-date::after {
+  content: " ★";
+}
+
+html:root[data-style="geocities"] .header-weather {
+  color: var(--g-weather);
+  text-shadow: 1px 1px 0 #000000;
+}
+
+html:root[data-style="geocities"] .search-input {
+  border-radius: 0;
+  border: 3px ridge var(--g-b);
+  background: #ffffff;
+  color: #000000;
+  box-shadow: none;
+}
+
+html:root[data-style="geocities"] .search-results {
+  border-radius: 0;
+  background: var(--g-tile);
+  border: 3px solid var(--g-a);
+  box-shadow: 4px 4px 0 var(--g-shadow);
+}
+
+html:root[data-style="geocities"] .search-item {
+  border-radius: 0;
+  color: var(--g-link);
+  text-decoration: underline;
+}
+
+html:root[data-style="geocities"] .search-item:hover {
+  background: var(--g-hl);
+}
+
+/* Cada categoria é uma caixa colorida com borda dupla e o selo NEW! piscando */
+html:root[data-style="geocities"] .category {
+  position: relative;
+  padding: 10px 10px 14px;
+  margin: 4px;
+  background: var(--g-c1);
+  border: 6px solid var(--g-cb1);
+  box-shadow: 0 0 0 4px var(--g-cs1);
+}
+
+html:root[data-style="geocities"] .category:nth-child(5n + 2) {
+  background: var(--g-c2);
+  border-color: var(--g-cb2);
+  box-shadow: 0 0 0 4px var(--g-cs2);
+}
+
+html:root[data-style="geocities"] .category:nth-child(5n + 3) {
+  background: var(--g-c3);
+  border-color: var(--g-cb3);
+  box-shadow: 0 0 0 4px var(--g-cs3);
+}
+
+html:root[data-style="geocities"] .category:nth-child(5n + 4) {
+  background: var(--g-c4);
+  border-color: var(--g-cb4);
+  box-shadow: 0 0 0 4px var(--g-cs4);
+}
+
+html:root[data-style="geocities"] .category:nth-child(5n + 5) {
+  background: var(--g-c5);
+  border-color: var(--g-cb5);
+  box-shadow: 0 0 0 4px var(--g-cs5);
+}
+
+html:root[data-style="geocities"] .category-label {
+  display: block;
+  position: relative;
+  margin: 0 0 8px;
+  padding: 0 3rem;
+  border-radius: 0;
+  background: transparent;
+  text-align: center;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--g-l1);
+  text-shadow: none;
+}
+
+html:root[data-style="geocities"] .category:nth-child(5n + 2) .category-label {
+  color: var(--g-l2);
+}
+
+html:root[data-style="geocities"] .category:nth-child(5n + 3) .category-label {
+  color: var(--g-l3);
+}
+
+html:root[data-style="geocities"] .category:nth-child(5n + 4) .category-label {
+  color: var(--g-l4);
+}
+
+html:root[data-style="geocities"] .category:nth-child(5n + 5) .category-label {
+  color: var(--g-l5);
+}
+
+html:root[data-style="geocities"] .category-label::after {
+  content: "NEW!";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 1px 5px;
+  background: var(--g-new);
+  color: #ffffff;
+  border: 2px solid var(--g-edge);
+  font-size: 0.6rem;
+  letter-spacing: 0;
+  animation: geocities-blink 1s steps(2, start) infinite;
+}
+
+@keyframes geocities-blink {
+  to {
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:root[data-style="geocities"] .category-label::after {
+    animation: none;
+  }
+}
+
+/* Botões da janela: [x] fechar e [_] minimizar, no canto esquerdo do título */
+html:root[data-style="geocities"] .win-btn {
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  background: var(--g-btn);
+  color: var(--g-btn-ink);
+  border: 2px outset var(--g-btn-edge);
+  font: 700 0.75rem/1 "Comic Sans MS", "Comic Neue", cursive, sans-serif;
+  text-shadow: none;
+}
+
+html:root[data-style="geocities"] .win-close {
+  left: 0;
+}
+
+html:root[data-style="geocities"] .win-min {
+  left: 24px;
+}
+
+html:root[data-style="geocities"] .win-close::before {
+  content: "x";
+}
+
+html:root[data-style="geocities"] .win-min::before {
+  content: "_";
+  margin-top: -3px;
+}
+
+html:root[data-style="geocities"] .category.collapsed .win-min::before {
+  content: "+";
+  margin-top: 0;
+}
+
+html:root[data-style="geocities"] .win-btn:active {
+  border-style: inset;
+}
+
+/* Cards: caixas claras, nomes como link sublinhado */
+html:root[data-style="geocities"] .tile {
+  padding: 0.25rem 0.1rem;
+  border-radius: 0;
+  background: var(--g-tile);
+  border: 3px ridge var(--g-b);
+  box-shadow: 3px 3px 0 var(--g-shadow);
+  color: var(--g-link);
+  transition: none;
+}
+
+html:root[data-style="geocities"] .tile:hover {
+  background: var(--g-hl);
+}
+
+html:root[data-style="geocities"] .tile:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--g-shadow);
+}
+
+html:root[data-style="geocities"] .tile-name {
+  color: var(--g-link);
+  font-weight: 400;
+  font-size: calc(0.6rem * var(--font-scale, 1));
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+
+html:root[data-style="geocities"] .grid-stack-item.ui-draggable-dragging .tile,
+html:root[data-style="geocities"] .grid-stack-item.grid-stack-item-moving .tile {
+  transform: none;
+}
+
+html:root[data-style="geocities"] .status-dot {
+  border-radius: 0;
+  box-shadow: 0 0 0 2px #000000;
+}
+
+html:root[data-style="geocities"] .status-dot.up {
+  background: #00ff00;
+}
+
+html:root[data-style="geocities"] .status-dot.down {
+  background: #ff0000;
+}
+
+html:root[data-style="geocities"] .edit-pencil {
+  border-radius: 0;
+  background: var(--g-edge);
+  border: 2px solid #000000;
+}
+
+html:root[data-style="geocities"] .settings-button,
+html:root[data-style="geocities"] .done-button {
+  border-radius: 0;
+  background: var(--g-btn);
+  color: var(--g-btn-ink);
+  border: 3px outset var(--g-btn-edge);
+  box-shadow: 3px 3px 0 var(--g-shadow);
+}
+
+html:root[data-style="geocities"] .size-menu {
+  border-radius: 0;
+  background: var(--g-tile);
+  border: 3px solid var(--g-a);
+  box-shadow: 4px 4px 0 var(--g-shadow);
+}
+
+html:root[data-style="geocities"] .size-menu button {
+  border-radius: 0;
+  color: var(--g-link);
+  text-decoration: underline;
+}
+
+html:root[data-style="geocities"] .size-menu button:hover {
+  background: var(--g-hl);
+}
+
+/* Janelas fechadas: ícones com o nome em azul sublinhado */
+html:root[data-style="geocities"] .closed-icon {
+  color: var(--g-link);
+}
+
+html:root[data-style="geocities"] .closed-name {
+  text-decoration: underline;
+}
+
+html:root[data-style="geocities"] .closed-icon:hover .closed-name {
+  background: var(--g-hl);
+}
+
+/* Janelas de diálogo */
+html:root[data-style="geocities"] .modal-overlay {
+  background: color-mix(in srgb, var(--g-a) 35%, transparent);
+}
+
+html:root[data-style="geocities"] .modal {
+  border-radius: 0;
+  background: var(--g-modal);
+  color: var(--g-modal-ink);
+  border: 6px ridge var(--g-a);
+  box-shadow: 6px 6px 0 #000000;
+}
+
+html:root[data-style="geocities"] .modal h3 {
+  margin: 0 0 1rem;
+  padding: 0.35rem;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--g-h3-ink);
+  background: var(--g-h3-bg);
+  border: 3px solid var(--g-h3-edge);
+}
+
+html:root[data-style="geocities"] .modal label {
+  color: var(--g-modal-ink);
+}
+
+html:root[data-style="geocities"] .settings-section-label {
+  color: var(--g-accent);
+  text-transform: none;
+  font-size: 0.9rem;
+}
+
+html:root[data-style="geocities"] .settings-row-label {
+  color: var(--g-modal-ink);
+}
+
+html:root[data-style="geocities"] .modal input,
+html:root[data-style="geocities"] .modal select,
+html:root[data-style="geocities"] .settings-row select,
+html:root[data-style="geocities"] .settings-city-row input {
+  border-radius: 0;
+  border: 3px inset #808080;
+  background: #ffffff;
+  color: #000000;
+}
+
+html:root[data-style="geocities"] .settings-row input[type="range"] {
+  accent-color: var(--g-a);
+}
+
+html:root[data-style="geocities"] .modal-actions button,
+html:root[data-style="geocities"] .settings-add-app,
+html:root[data-style="geocities"] .settings-city-row button,
+html:root[data-style="geocities"] .category-add-row button,
+html:root[data-style="geocities"] .category-row button,
+html:root[data-style="geocities"] .stepper-controls button,
+html:root[data-style="geocities"] .icon-picker-trigger {
+  border-radius: 0;
+  background: var(--g-btn);
+  color: var(--g-btn-ink);
+  font-weight: 700;
+  border: 3px outset var(--g-btn-edge);
+}
+
+html:root[data-style="geocities"] .settings-add-app {
+  background: var(--g-b);
+  color: #000000;
+}
+
+html:root[data-style="geocities"] .modal-actions button.primary {
+  background: var(--g-ok);
+  border-color: var(--g-ok-edge);
+  color: #000000;
+}
+
+html:root[data-style="geocities"] .modal-actions button.danger,
+html:root[data-style="geocities"] .confirm-modal .modal-actions button.danger {
+  background: var(--g-danger);
+  color: #ffffff;
+  border-color: #cc0000;
+}
