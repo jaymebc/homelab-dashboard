@@ -151,6 +151,9 @@ saving, just reload the page; there is no need to restart the container.
 
 ### A complete example
 
+The repository also has this kind of example as a file, [config.example.yaml](config.example.yaml), with
+comments. To start from it, copy it to `data/config.yaml` and change the addresses.
+
 ```yaml
 categories:
   - id: media

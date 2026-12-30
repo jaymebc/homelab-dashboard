@@ -1,0 +1,43 @@
+# Example configuration for Homelab Dashboard.
+#
+# You do not need this file: the dashboard starts empty and you can add everything
+# from the page. Use it only if you prefer to start by editing YAML.
+#
+# How to use it:
+#   1. Copy it to data/config.yaml (data/ is next to your docker-compose.yml).
+#      This replaces an existing config.yaml, so make a backup first.
+#   2. Change the names and addresses to match your own services.
+#   3. Reload the page. There is no need to restart the container.
+#
+# YAML relies on indentation: use spaces, never tabs.
+# Every field is explained in README.md, section "Editing the files by hand".
+
+categories:
+  - id: media               # unique, lowercase letters, numbers and hyphens
+    name: Media             # title shown on the page
+    order: 1                # 1 comes first
+    apps:
+      - id: jellyfin        # unique across all categories
+        name: Jellyfin
+        description: Movies and shows
+        href: http://192.168.1.10:8096      # opened by your browser
+        icon: jellyfin.svg                  # file name only, or null
+        ping: null                          # null = check the href address
+
+      - id: photos
+        name: Photos
+        description: ''
+        href: https://photos.example.com    # public domain...
+        icon: immich.svg
+        ping: http://192.168.1.10:2283      # ...but check the local address
+
+  - id: system
+    name: System
+    order: 2
+    apps:
+      - id: portainer
+        name: Portainer
+        description: Containers
+        href: https://192.168.1.10:9443
+        icon: portainer.svg
+        ping: null
