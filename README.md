@@ -6,6 +6,8 @@ database and is configured from the page itself.
 
 Made by Jayme Castilho, who writes about technology and retrocomputing on the blog
 [Chicletes para o Cérebro](https://chicletes.jaymebc.com/) (in Portuguese).
+Find me on [X](https://x.com/ChicleCerebro), [Instagram](https://www.instagram.com/chiclecerebro/) and
+[GitHub](https://github.com/jaymebc).
 
 > **Language:** the interface is available in English and Brazilian Portuguese. It follows your
 > browser language (Portuguese for Portuguese browsers, English for everyone else), and you can

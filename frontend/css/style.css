@@ -540,11 +540,16 @@ body.has-background .category-label {
   margin-bottom: 1.25rem;
 }
 
-.settings-blog {
-  display: block;
+.settings-author {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem 1.1rem;
   margin-top: 1.2rem;
-  text-align: center;
   font-size: 0.8rem;
+}
+
+.settings-author a {
   color: inherit;
   opacity: 0.75;
 }

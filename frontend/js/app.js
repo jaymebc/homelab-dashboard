@@ -1410,13 +1410,23 @@ function openSettingsPanel() {
     })
   );
 
-  const blogLink = document.createElement('a');
-  blogLink.className = 'settings-blog';
-  blogLink.href = 'https://chicletes.jaymebc.com/';
-  blogLink.target = '_blank';
-  blogLink.rel = 'noopener';
-  blogLink.textContent = 'Blog: Chicletes para o Cérebro';
-  modal.appendChild(blogLink);
+  // Blog e redes do autor
+  const author = document.createElement('div');
+  author.className = 'settings-author';
+  for (const [label, href] of [
+    ['Blog', 'https://chicletes.jaymebc.com/'],
+    ['X', 'https://x.com/ChicleCerebro'],
+    ['Instagram', 'https://www.instagram.com/chiclecerebro/'],
+    ['GitHub', 'https://github.com/jaymebc'],
+  ]) {
+    const link = document.createElement('a');
+    link.href = href;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.textContent = label;
+    author.appendChild(link);
+  }
+  modal.appendChild(author);
 
   overlay.appendChild(modal);
   document.body.appendChild(overlay);
