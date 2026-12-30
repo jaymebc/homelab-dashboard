@@ -1428,10 +1428,13 @@ function openSettingsPanel() {
       const logo = document.createElement('span');
       logo.style.setProperty('--logo', `url(${icon})`);
       link.appendChild(logo);
+      // só o símbolo na tela; o nome fica na dica e para leitores de tela
+      link.title = label;
+      link.setAttribute('aria-label', label);
     } else {
       link.className = 'settings-author-blog';
+      link.textContent = label;
     }
-    link.appendChild(document.createTextNode(label));
     author.appendChild(link);
   }
   modal.appendChild(author);
