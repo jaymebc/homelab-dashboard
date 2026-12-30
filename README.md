@@ -31,6 +31,7 @@ Find me on [X](https://x.com/ChicleCerebro), [Instagram](https://www.instagram.c
 - [Troubleshooting](#troubleshooting)
 - [Development](#development)
 - [Licenses](#licenses)
+- [Find me](#find-me)
 
 ## Features
 
@@ -387,3 +388,12 @@ The dashboard opens at `http://localhost:3000`.
 
 The code is under the [MIT](LICENSE) license. Icons, libraries, background photos and trademarks
 have their own terms, described in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+
+## Find me
+
+Check out my blog and social media:
+
+- Blog: [Chicletes para o Cérebro](https://chicletes.jaymebc.com/) (in Portuguese)
+- [X (Twitter)](https://x.com/ChicleCerebro)
+- [Instagram](https://www.instagram.com/chiclecerebro/)
+- [GitHub](https://github.com/jaymebc)
