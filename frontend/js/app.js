@@ -1410,6 +1410,14 @@ function openSettingsPanel() {
     })
   );
 
+  const blogLink = document.createElement('a');
+  blogLink.className = 'settings-blog';
+  blogLink.href = 'https://chicletes.jaymebc.com/';
+  blogLink.target = '_blank';
+  blogLink.rel = 'noopener';
+  blogLink.textContent = 'Blog: Chicletes para o Cérebro';
+  modal.appendChild(blogLink);
+
   overlay.appendChild(modal);
   document.body.appendChild(overlay);
 }

@@ -4,6 +4,9 @@ A start page for the services running at home. Each service is a card with an ic
 category, with a status dot and a search box. It runs in a single Docker container, needs no
 database and is configured from the page itself.
 
+Made by Jayme Castilho, who writes about technology and retrocomputing on the blog
+[Chicletes para o Cérebro](https://chicletes.jaymebc.com/) (in Portuguese).
+
 > **Language:** the interface is available in English and Brazilian Portuguese. It follows your
 > browser language (Portuguese for Portuguese browsers, English for everyone else), and you can
 > force one under **Settings → Language**.
