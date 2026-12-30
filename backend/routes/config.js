@@ -27,6 +27,7 @@ function readYaml(file, fallback) {
 }
 
 function writeYaml(file, data) {
+  fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, yaml.dump(data, { lineWidth: 100 }));
 }
 

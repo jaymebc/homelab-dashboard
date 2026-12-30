@@ -123,6 +123,7 @@ async function main() {
     }
   }
 
+  fs.mkdirSync(path.dirname(CONFIG_FILE), { recursive: true });
   fs.writeFileSync(CONFIG_FILE, yaml.dump({ categories }, { lineWidth: 100 }));
   fs.writeFileSync(LAYOUT_FILE, yaml.dump({ colors, desktop, tablet, mobile }, { lineWidth: 100 }));
 
