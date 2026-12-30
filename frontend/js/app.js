@@ -1413,17 +1413,25 @@ function openSettingsPanel() {
   // Blog e redes do autor
   const author = document.createElement('div');
   author.className = 'settings-author';
-  for (const [label, href] of [
-    ['Blog', 'https://chicletes.jaymebc.com/'],
-    ['X', 'https://x.com/ChicleCerebro'],
-    ['Instagram', 'https://www.instagram.com/chiclecerebro/'],
-    ['GitHub', 'https://github.com/jaymebc'],
+  for (const [label, href, icon] of [
+    ['Chicletes para o Cérebro', 'https://chicletes.jaymebc.com/', null],
+    ['X', 'https://x.com/ChicleCerebro', '/icons/x.svg'],
+    ['Instagram', 'https://www.instagram.com/chiclecerebro/', '/logo-instagram.svg'],
+    ['GitHub', 'https://github.com/jaymebc', '/icons/github.svg'],
   ]) {
     const link = document.createElement('a');
     link.href = href;
     link.target = '_blank';
     link.rel = 'noopener';
-    link.textContent = label;
+    if (icon) {
+      // o logo vira máscara, pintada com a cor do texto de cada tema
+      const logo = document.createElement('span');
+      logo.style.setProperty('--logo', `url(${icon})`);
+      link.appendChild(logo);
+    } else {
+      link.className = 'settings-author-blog';
+    }
+    link.appendChild(document.createTextNode(label));
     author.appendChild(link);
   }
   modal.appendChild(author);
