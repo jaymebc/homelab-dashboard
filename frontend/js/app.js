@@ -2127,23 +2127,32 @@ async function render() {
     }
     root.appendChild(shelf);
   }
+
+  applyStatus();
 }
 
 // Bolinha de status (verde/vermelha) — busca no nosso próprio backend, que faz o
 // check periódico (ver backend/lib/status-checker.js). Não depende de nada externo.
+// Último status recebido: cada redesenho cria cards novos, e sem isto as bolinhas sumiriam até a próxima consulta.
+let lastStatus = {};
+
+function applyStatus() {
+  for (const [appId, info] of Object.entries(lastStatus)) {
+    const ref = tileRefs[appId];
+    if (!ref) continue;
+    const dot = ref.tileEl.querySelector('.status-dot');
+    if (!dot) continue;
+    dot.hidden = false;
+    dot.classList.toggle('up', info.up);
+    dot.classList.toggle('down', !info.up);
+  }
+}
+
 async function refreshStatus() {
   try {
     const res = await fetch('/api/status');
-    const statusMap = await res.json();
-    for (const [appId, info] of Object.entries(statusMap)) {
-      const ref = tileRefs[appId];
-      if (!ref) continue;
-      const dot = ref.tileEl.querySelector('.status-dot');
-      if (!dot) continue;
-      dot.hidden = false;
-      dot.classList.toggle('up', info.up);
-      dot.classList.toggle('down', !info.up);
-    }
+    lastStatus = await res.json();
+    applyStatus();
   } catch (err) {
     console.error('Falha ao buscar status', err);
   }
