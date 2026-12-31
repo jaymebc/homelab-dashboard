@@ -1,52 +1,53 @@
-# Exemplo de rack. Copie para data/rack.yaml e troque pelos seus aparelhos.
-# Com esse arquivo presente, o painel mostra o botão da tela do rack.
-title: Meu rack
+# Example rack. Copy it to data/rack.yaml and replace everything with your own devices.
+# When that file exists, the dashboard shows the button for the rack view.
+title: My rack
 units: 20
 fans: true
 
-# Cada aparelho: name (obrigatório), ip, port, notes (lista), url + urlLabel (botão da ficha)
-# e ping (endereço testado para o selo de no ar / fora do ar; sem ping, vale o url).
+# Each device: name (required), ip, port, notes (a list), url + urlLabel (the button on the card)
+# and ping (address checked for the online/offline badge; without it, url is used).
 devices:
   udm:
-    name: Roteador
+    name: Router
     ip: 192.168.1.1
     url: https://192.168.1.1
-    urlLabel: Abrir o roteador
+    urlLabel: Open the router
   sw:
-    name: Switch de 24 portas
+    name: 24-port switch
   nas:
     name: NAS
     ip: 192.168.1.2
     url: http://192.168.1.2:5000
-    urlLabel: Abrir o NAS
-    notes: [Arquivos, Backups]
+    urlLabel: Open the NAS
+    notes: [Files, Backups]
   mini:
     name: Mini PC
     ip: 192.168.1.3
   modem:
-    name: Modem da operadora
+    name: ISP modem
 
-# Opcional: bolinha verde ou vermelha em cada VM e LXC na ficha do aparelho indicado.
-# Crie no Proxmox uma chave (API token) só com o papel PVEAuditor, que apenas consulta.
-# A chave fica só no data/rack.yaml e nunca é enviada ao navegador.
+# Optional: a green or red dot for each VM and LXC on the card of the device named here.
+# Create a Proxmox API token with the PVEAuditor role only, which can just read.
+# The token stays in data/rack.yaml and is never sent to the browser.
 # proxmox:
 #   device: mini
 #   url: https://192.168.1.3:8006
-#   token: "usuario@pve!nome=COLE_AQUI_O_SEGREDO"
+#   token: "user@pve!name=PASTE_THE_SECRET_HERE"
 
-router: { id: udm, u: 18, label: Roteador, ports: 8, wan: { port: 9, to: modem }, uplink: { port: 11, switchPort: 25 } }
+router: { id: udm, u: 18, label: Router, ports: 8, wan: { port: 9, to: modem }, uplink: { port: 11, switchPort: 25 } }
 switch: { id: sw, u: 16, label: Switch 24, ports: 24, sfp: 25 }
 patch: { u: 14, ports: 24 }
 
-# Portas do switch. A porta N do switch vai na porta N do patch panel.
-# cable: blue, red, black, yellow ou white. speed: 1000 ou 100. to: id do aparelho na ponta.
-# direct: true quando o cabo vai direto ao aparelho, sem passar pelo patch panel.
+# Switch ports. Switch port N goes to patch panel port N.
+# cable: blue, red, black, yellow or white. speed: 1000 or 100. to: id of the device at the end.
+# label: up to two short lines on the patch panel.
+# direct: true when the cable goes straight to the device, skipping the patch panel.
 ports:
   1: { name: NAS, label: [NAS], cable: blue, speed: 1000, to: nas }
   2: { name: Mini PC, label: [Mini, PC], cable: red, speed: 1000, to: mini }
 
-# Prateleiras: u é a altura da tábua. type: sbc, gamepad, modem, nas, disk, minipc, ups, laptop ou box.
-# behind: true desenha o aparelho atrás dos outros.
+# Shelves: u is the height of the board. type: sbc, gamepad, modem, nas, disk, minipc, ups,
+# laptop or box. behind: true draws the device behind the others.
 shelves:
   - u: 6.55
     items:

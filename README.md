@@ -339,7 +339,7 @@ pveum acl modify / --users dashboard@pve --roles PVEAuditor
 ```
 
 ```bash
-pveum user token add dashboard@pve painel --privsep 0
+pveum user token add dashboard@pve rack --privsep 0
 ```
 
 The last command shows the secret (`value`) only once. Put it in the `proxmox` block of
