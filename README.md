@@ -314,6 +314,8 @@ A second screen that draws your rack: router, switch, patch panel and shelves. H
 port or a device to see its cable and where it goes, and click a device to open a card with its
 address, port, notes and a link.
 
+![Rack view with a made-up rack and the list of Proxmox virtual machines](docs/screenshots/rack.jpg)
+
 It is optional. Copy [rack.example.yaml](rack.example.yaml) to `data/rack.yaml`, edit it with a
 text editor and reload the dashboard: a **View the rack** button appears next to the other
 buttons. The comments in the example explain each field. Without the file, nothing changes.
