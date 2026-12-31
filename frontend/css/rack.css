@@ -1,0 +1,32 @@
+body { margin: 0; background: #17181b; color: #eee; font: 14px -apple-system, sans-serif; }
+header { position: sticky; top: 0; background: #17181b; padding: 10px 16px; display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; min-height: 40px; z-index: 1; }
+header a { color: #7fb0ff; text-decoration: none; white-space: nowrap; }
+#info { flex: 1; min-width: 220px; }
+.legenda, label { color: #aaa; white-space: nowrap; }
+.verde { color: #2bff6a; }
+.amarelo { color: #ffb020; }
+svg { display: block; width: 100%; max-width: 760px; margin: 0 auto; }
+g[tabindex] { cursor: pointer; outline: none; }
+.cabo { transition: opacity 0.15s; }
+svg.foco .cabo { opacity: 0.12; }
+svg.foco .cabo.on { opacity: 1; }
+svg.sem .cabo { display: none; }
+svg.sem.foco .cabo.on { display: inline; }
+.pisca { animation: p 1.3s steps(2, end) infinite; }
+@keyframes p { 50% { opacity: 0.35; } }
+@media (prefers-reduced-motion: reduce) { .pisca { animation: none; } }
+#ficha { position: fixed; right: 16px; top: 70px; width: 270px; max-height: calc(100vh - 90px); overflow: auto; box-sizing: border-box; background: #232529; border: 1px solid #3a3d44; border-radius: 14px; padding: 14px 16px; z-index: 2; }
+#ficha[hidden] { display: none; }
+#ficha h2 { font-size: 16px; margin: 0 24px 6px 0; }
+#ficha dl { margin: 8px 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; }
+#ficha dt { color: #999; }
+#ficha dd { margin: 0; }
+#ficha ul { margin: 4px 0 10px; padding-left: 18px; line-height: 1.5; }
+#ficha a { display: inline-block; background: #3478f6; color: #fff; text-decoration: none; border-radius: 8px; padding: 7px 14px; }
+#ficha button { position: absolute; right: 10px; top: 10px; background: none; border: 0; color: #999; font-size: 20px; cursor: pointer; }
+@media (max-width: 1320px) { #ficha { left: 12px; right: 12px; width: auto; top: auto; bottom: 12px; max-height: 45vh; } }
+#ficha ul.vms { list-style: none; padding-left: 0; }
+.vms li { display: flex; align-items: center; gap: 8px; }
+.vms i { width: 9px; height: 9px; border-radius: 50%; background: #ff3b44; flex: none; }
+.vms i.ligada { background: #39e75f; }
+.vms small { margin-left: auto; color: #888; }

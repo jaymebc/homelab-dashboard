@@ -1009,3 +1009,33 @@ html:root[data-style] .closed-shelf {
 .icon-picker-modal .icon-upload {
   margin-bottom: 1rem;
 }
+
+/* Botão da tela do rack */
+.rack-button {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 9rem;
+  z-index: 20;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+html:root[data-style] .rack-button {
+  right: auto;
+  left: 1rem;
+  bottom: 3.5rem;
+  width: 36px;
+  height: 36px;
+  border-radius: 4px;
+  background: #d4d0c8;
+  color: #000;
+  border: 2px outset #fff;
+  box-shadow: none;
+}

@@ -26,6 +26,7 @@ Find me on [X](https://x.com/ChicleCerebro), [Instagram](https://www.instagram.c
 - [Editing the files by hand](#editing-the-files-by-hand)
 - [Appearance](#appearance)
 - [Status dots](#status-dots)
+- [Rack view](#rack-view)
 - [Taking care of your dashboard](#taking-care-of-your-dashboard)
 - [Security](#security)
 - [Troubleshooting](#troubleshooting)
@@ -40,6 +41,7 @@ Find me on [X](https://x.com/ChicleCerebro), [Instagram](https://www.instagram.c
 - More than 3,500 icons included, plus uploading your own
 - Green or red status dot for services on your local network and Tailscale
 - App search, clock, date and weather
+- Optional [rack view](#rack-view): a drawing of your rack, port by port
 - Six themes
 - Everything stored in YAML files, which you can also edit by hand
 
@@ -150,6 +152,7 @@ Everything you create is stored in the `data/` folder, next to your `docker-comp
 | `config.yaml` | Categories and apps | Yes |
 | `layout.yaml` | Card positions and sizes | Usually no, the page writes it |
 | `icons/` | Icons you uploaded | You may delete or add files |
+| `rack.yaml` | Optional [rack view](#rack-view) | Yes |
 
 Use any plain text editor: `nano` over SSH, or an editor such as VS Code through a network
 share. On Linux, files created by the container may require `sudo`. **Make a copy first.** After
@@ -304,6 +307,42 @@ Only these addresses are checked:
 Other addresses, such as public websites, have no dot. Because the check starts inside the
 container, a service your computer can reach may still be unreachable for the dashboard. In that
 case, set `ping` to an address the server can reach, usually the local network IP.
+
+## Rack view
+
+A second screen that draws your rack: router, switch, patch panel and shelves. Hover or click a
+port or a device to see its cable and where it goes, and click a device to open a card with its
+address, port, notes and a link.
+
+It is optional. Copy [rack.example.yaml](rack.example.yaml) to `data/rack.yaml`, edit it with a
+text editor and reload the dashboard: a **View the rack** button appears next to the other
+buttons. The comments in the example explain each field. Without the file, nothing changes.
+
+- **Port lights:** green is 1 Gbps and amber is 100 Mbps, as written in the file (they are not
+  read from the switch).
+- **Online badge:** a device with `ping` or `url` is checked every minute, like the
+  [status dots](#status-dots).
+- **Virtual machines (Proxmox, optional):** the card of one device can list its VMs and
+  containers with a green or red dot.
+
+To enable the virtual machine list, run these in the Proxmox shell. They create a user and an API
+token that can only read:
+
+```bash
+pveum user add dashboard@pve
+```
+
+```bash
+pveum acl modify / --users dashboard@pve --roles PVEAuditor
+```
+
+```bash
+pveum user token add dashboard@pve painel --privsep 0
+```
+
+The last command shows the secret (`value`) only once. Put it in the `proxmox` block of
+`data/rack.yaml`, as in the example. The token stays on the server and is never sent to the
+browser, but anyone who can read the `data/` folder can read it.
 
 ## Taking care of your dashboard
 

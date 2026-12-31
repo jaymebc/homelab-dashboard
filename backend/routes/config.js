@@ -11,6 +11,7 @@ const fs = require('fs');
 const path = require('path');
 const yaml = require('js-yaml');
 const { getStatusCache } = require('../lib/status-checker');
+const { publicRack, listVms } = require('../lib/rack');
 const { computeIconTone } = require('../lib/icon-tone');
 const { listCustomIcons, iconPath, saveCustomIcon } = require('../lib/custom-icons');
 
@@ -106,6 +107,24 @@ router.put('/layout', (req, res) => {
   writeYaml(LAYOUT_FILE, layout);
 
   res.json({ ok: true });
+});
+
+// GET /api/rack — dados da tela do rack (data/rack.yaml); { rack: null } se o arquivo não existe.
+router.get('/rack', (req, res) => {
+  try {
+    res.json({ rack: publicRack() });
+  } catch (err) {
+    res.status(500).json({ error: `rack.yaml com erro: ${err.message}` });
+  }
+});
+
+// GET /api/rack/vms — VMs e LXC do Proxmox com o estado de cada uma: { vms } ou { error }.
+router.get('/rack/vms', async (req, res) => {
+  try {
+    res.json(await listVms());
+  } catch {
+    res.status(500).json({ error: 'rack.yaml com erro' });
+  }
 });
 
 // GET /api/status — resultado do check periódico (ver lib/status-checker.js).

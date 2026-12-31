@@ -16,6 +16,24 @@ const LANG =
 const LOCALE = LANG === 'pt' ? 'pt-BR' : /^en\b/i.test(navigator.language || '') ? navigator.language : 'en-US';
 
 const EN = {
+  // tela do rack
+  'Ver o rack': 'View the rack',
+  'Voltar ao painel': 'Back to the dashboard',
+  'Passe o mouse ou clique em uma porta ou um aparelho.': 'Hover or click a port or a device.',
+  'Mostrar todos os cabos': 'Show all cables',
+  'no ar': 'online',
+  'fora do ar': 'offline',
+  'ligada': 'running',
+  'desligada': 'stopped',
+  'o Proxmox não respondeu': 'Proxmox did not answer',
+  'sem resposta do painel': 'no answer from the dashboard',
+  'proxmox não configurado no rack.yaml': 'proxmox is not set up in rack.yaml',
+  'nenhuma máquina visível: confira a permissão da chave': 'no machine visible: check the token permission',
+  'Porta': 'Port',
+  'porta {n}': 'port {n}',
+  'livre': 'free',
+  'nenhum aparelho identificado': 'no device identified',
+
   // cards e menus
   'Editar app': 'Edit app',
   'Pequeno': 'Small',
@@ -142,6 +160,7 @@ const EN = {
 
 // Mensagens do servidor que trazem um nome no meio.
 const EN_PATTERNS = [
+  [/^o Proxmox recusou o pedido \(HTTP (\d+)\)$/, 'Proxmox refused the request (HTTP $1)'],
   [/^categoria "(.*)" não existe$/, 'category "$1" does not exist'],
   [/^já existe um app com id "(.*)"$/, 'an app with id "$1" already exists'],
   [/^já existe uma categoria com id "(.*)"$/, 'a category with id "$1" already exists'],

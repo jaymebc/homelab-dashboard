@@ -959,6 +959,21 @@ function buildSettingsButton() {
   return btn;
 }
 
+// Botão da tela do rack: só aparece para quem tem um data/rack.yaml.
+async function showRackButton() {
+  const { rack } = await fetch('/api/rack').then((r) => r.json()).catch(() => ({}));
+  document.querySelector('.rack-button')?.remove();
+  if (!rack) return;
+  const link = document.createElement('a');
+  link.className = 'rack-button';
+  link.href = '/rack.html';
+  link.title = t('Ver o rack');
+  link.setAttribute('aria-label', t('Ver o rack'));
+  link.innerHTML =
+    '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M4 9h16M4 15h16M8 5.5h.01M8 12h.01M8 18.5h.01"/></svg>';
+  document.body.appendChild(link);
+}
+
 function sliderRow(labelText, min, max, step, value, onInput) {
   const label = document.createElement('label');
   label.className = 'settings-row';
@@ -1994,6 +2009,7 @@ async function render() {
   document.body.appendChild(buildDoneButton());
   document.body.appendChild(buildThemeToggle());
   document.body.appendChild(buildSettingsButton());
+  showRackButton();
   ensureTaskbar();
 
   const categoriesEl = document.createElement('div');

@@ -8,6 +8,7 @@ const yaml = require('js-yaml');
 const { fetch, Agent } = require('undici'); // usa o fetch DESSE pacote, não o global —
 // misturar o Agent do undici com o fetch nativo do Node quebra dependendo da versão
 const { isLocal } = require('./local-check');
+const { rackChecks } = require('./rack');
 
 // Serviços locais costumam usar certificado HTTPS autoassinado (ex: o DSM do Synology).
 // Como só nos importa "tem algo respondendo", ignoramos erro de certificado aqui —
@@ -36,9 +37,8 @@ async function checkOne(url) {
 }
 
 async function runCheck() {
-  if (!fs.existsSync(CONFIG_FILE)) return;
-  const config = yaml.load(fs.readFileSync(CONFIG_FILE, 'utf8')) || { categories: [] };
-  const apps = (config.categories || []).flatMap((c) => c.apps || []);
+  const config = fs.existsSync(CONFIG_FILE) ? yaml.load(fs.readFileSync(CONFIG_FILE, 'utf8')) : null;
+  const apps = (config?.categories || []).flatMap((c) => c.apps || []).concat(rackChecks());
   const checkable = apps.filter((a) => isLocal(a.ping) || isLocal(a.href));
 
   const results = await Promise.allSettled(

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rack</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="css/rack.css" />
+</head>
+<body>
+  <header>
+    <a id="voltar" href="/"></a>
+    <div id="info" aria-live="polite"></div>
+    <span class="legenda"><b class="verde">●</b> 1 Gbps <b class="amarelo">●</b> 100 Mbps</span>
+    <label><input type="checkbox" id="cabos" /> <span></span></label>
+  </header>
+  <aside id="ficha" hidden></aside>
+  <svg id="r">
+    <defs>
+    <linearGradient id="prata" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef0f2"/><stop offset=".5" stop-color="#c9ccd1"/><stop offset="1" stop-color="#a6aab0"/></linearGradient>
+    <linearGradient id="fundoChapa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#777b82"/><stop offset="1" stop-color="#26282c"/></linearGradient>
+    <linearGradient id="preto" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3d43"/><stop offset="1" stop-color="#141518"/></linearGradient>
+    <linearGradient id="trilho" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#101113"/><stop offset=".45" stop-color="#3b3e44"/><stop offset="1" stop-color="#141518"/></linearGradient>
+    <linearGradient id="alu" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8f949b"/><stop offset=".5" stop-color="#d4d7db"/><stop offset="1" stop-color="#8a8f96"/></linearGradient>
+    <linearGradient id="claro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f5f7"/><stop offset="1" stop-color="#b9bec6"/></linearGradient>
+    </defs>
+  </svg>
+  <script src="js/i18n.js"></script>
+  <script src="js/rack.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+# Exemplo de rack. Copie para data/rack.yaml e troque pelos seus aparelhos.
+# Com esse arquivo presente, o painel mostra o botão da tela do rack.
+title: Meu rack
+units: 20
+fans: true
+
+# Cada aparelho: name (obrigatório), ip, port, notes (lista), url + urlLabel (botão da ficha)
+# e ping (endereço testado para o selo de no ar / fora do ar; sem ping, vale o url).
+devices:
+  udm:
+    name: Roteador
+    ip: 192.168.1.1
+    url: https://192.168.1.1
+    urlLabel: Abrir o roteador
+  sw:
+    name: Switch de 24 portas
+  nas:
+    name: NAS
+    ip: 192.168.1.2
+    url: http://192.168.1.2:5000
+    urlLabel: Abrir o NAS
+    notes: [Arquivos, Backups]
+  mini:
+    name: Mini PC
+    ip: 192.168.1.3
+  modem:
+    name: Modem da operadora
+
+# Opcional: bolinha verde ou vermelha em cada VM e LXC na ficha do aparelho indicado.
+# Crie no Proxmox uma chave (API token) só com o papel PVEAuditor, que apenas consulta.
+# A chave fica só no data/rack.yaml e nunca é enviada ao navegador.
+# proxmox:
+#   device: mini
+#   url: https://192.168.1.3:8006
+#   token: "usuario@pve!nome=COLE_AQUI_O_SEGREDO"
+
+router: { id: udm, u: 18, label: Roteador, ports: 8, wan: { port: 9, to: modem }, uplink: { port: 11, switchPort: 25 } }
+switch: { id: sw, u: 16, label: Switch 24, ports: 24, sfp: 25 }
+patch: { u: 14, ports: 24 }
+
+# Portas do switch. A porta N do switch vai na porta N do patch panel.
+# cable: blue, red, black, yellow ou white. speed: 1000 ou 100. to: id do aparelho na ponta.
+# direct: true quando o cabo vai direto ao aparelho, sem passar pelo patch panel.
+ports:
+  1: { name: NAS, label: [NAS], cable: blue, speed: 1000, to: nas }
+  2: { name: Mini PC, label: [Mini, PC], cable: red, speed: 1000, to: mini }
+
+# Prateleiras: u é a altura da tábua. type: sbc, gamepad, modem, nas, disk, minipc, ups, laptop ou box.
+# behind: true desenha o aparelho atrás dos outros.
+shelves:
+  - u: 6.55
+    items:
+      - { id: nas, type: nas, label: NAS }
+      - { id: mini, type: minipc, label: Mini PC }
+  - u: 10.35
+    items:
+      - { id: modem, type: modem, label: Modem }
